@@ -59,7 +59,7 @@ export function OpeningScene() {
     window.addEventListener("scroll", interrupt, { passive: true, once: true });
     // Hero-exit collage: frame shrinks, giant word revealed behind
     gsap.to(q("[data-opening-frame]"), {
-      scale: 0.93, y: 24, ease: "none",
+      scale: 0.88, y: -10, ease: "none",
       scrollTrigger: { trigger: root.current, start: "top top", end: "bottom top+=200", scrub: 0.4 },
     });
     gsap.fromTo(q("[data-giant-word]"), { xPercent: -54 }, {
