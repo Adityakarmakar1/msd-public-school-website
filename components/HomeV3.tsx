@@ -14,44 +14,65 @@ export function OpeningScene() {
   const root = useRef<HTMLElement>(null);
   const tl = useRef<gsap.core.Timeline | null>(null);
   const [settled, setSettled] = useState(false);
+  const [introDone, setIntroDone] = useState(false);
   const reduce = useReducedMotion();
 
   useGSAP(() => {
-    if (reduce || !root.current) { setSettled(true); return; }
+    if (reduce || !root.current) { setSettled(true); setIntroDone(true); return; }
     let seen = false;
     try {
       seen = sessionStorage.getItem("msd-opening-seen") === "1";
       sessionStorage.setItem("msd-opening-seen", "1");
     } catch { /* storage unavailable */ }
-    if (seen) { setSettled(true); return; }
+    if (seen) { setSettled(true); setIntroDone(true); return; }
     const q = gsap.utils.selector(root);
     const mobile = window.matchMedia("(max-width: 767px)").matches;
     const seq = gsap.timeline({
       defaults: { ease: "power3.out" },
-      onComplete: () => setSettled(true),
+      onComplete: () => { setSettled(true); setIntroDone(true); },
     });
     tl.current = seq;
-    seq.from(q("[data-gold-edge]"), { scaleY: 0.05, duration: mobile ? 0.25 : 0.42, transformOrigin: "bottom" }, 0.06);
+    // Quaker-style beats: colour field + swapping centre photo, then expand into hero
+    const beats = ["#F6F1E5", "#F7DFA7", "#B9CBD8"];
+    beats.forEach((c, i) => {
+      seq.to(q("[data-intro-overlay]"), { backgroundColor: c, duration: 0.12, ease: "none" }, i * 0.5);
+      if (i > 0) seq.to(q(`[data-intro-photo="${i}"]`), { opacity: 1, duration: 0.08, ease: "none" }, i * 0.5);
+    });
+    seq.fromTo(q("[data-intro-photo-wrap]"),
+      { width: mobile ? "62vw" : 340, height: mobile ? "42vw" : 227 },
+      { width: () => window.innerWidth - (mobile ? 32 : Math.min(160, window.innerWidth * 0.089)),
+        height: () => Math.min(window.innerHeight * 0.8, 780),
+        duration: 0.85, ease: "power3.inOut" }, 1.55);
+    seq.to(q("[data-intro-overlay]"), { backgroundColor: "#081B2A", duration: 0.5, ease: "none" }, 1.55);
+    seq.to(q("[data-intro-overlay]"), { opacity: 0, duration: 0.35, ease: "power2.out" }, 2.35);
+    // Hero settle beneath
+    seq.from(q("[data-gold-edge]"), { scaleY: 0.05, duration: 0.42, transformOrigin: "bottom" }, 2.1);
     if (!mobile) {
       seq.from(q("[data-opening-still]"), {
         x: (i: number) => (i ? 45 : -40), y: 26, rotate: (i: number) => (i ? 3 : -3),
         opacity: 0, duration: 0.55, stagger: 0.08,
-      }, 0.1);
+      }, 2.2);
     }
-    seq.from(q("[data-hero-aperture]"), {
-      clipPath: mobile ? "inset(4% 16% 4% 10%)" : "inset(9% 36% 11% 18%)",
-      duration: mobile ? 0.55 : 0.83, ease: "power3.inOut",
-    }, mobile ? 0.12 : 0.22);
-    seq.from(q("[data-hero-inner]"), { scale: 1.08, y: 8, duration: mobile ? 0.5 : 0.68 }, mobile ? 0.18 : 0.42);
-    seq.from(q("[data-hero-title]"), { y: mobile ? 12 : 24, duration: mobile ? 0.35 : 0.57 }, mobile ? 0.35 : 0.83);
+    seq.from(q("[data-hero-title]"), { y: 90, opacity: 0.25, duration: 0.7 }, 2.25);
+    seq.from(q("[data-hero-fade]"), { y: 24, opacity: 0, duration: 0.55, stagger: 0.07 }, 2.45);
     const interrupt = () => { seq.progress(1); };
     window.addEventListener("scroll", interrupt, { passive: true, once: true });
+    // Hero-exit collage: frame shrinks, giant word revealed behind
+    gsap.to(q("[data-opening-frame]"), {
+      scale: 0.93, y: 24, ease: "none",
+      scrollTrigger: { trigger: root.current, start: "top top", end: "bottom top+=200", scrub: 0.4 },
+    });
+    gsap.fromTo(q("[data-giant-word]"), { xPercent: -54 }, {
+      xPercent: -46, ease: "none",
+      scrollTrigger: { trigger: root.current, start: "top top", end: "bottom top", scrub: 0.4 },
+    });
     return () => { window.removeEventListener("scroll", interrupt); seq.kill(); };
   }, { scope: root, dependencies: [reduce] });
 
   return (
     <section ref={root} className="opening" aria-label="Welcome" data-testid="opening-scene" data-settled={settled}>
-      <div className="opening-frame">
+      <div className="giant-word" data-giant-word aria-hidden="true">Sidki</div>
+      <div className="opening-frame" data-opening-frame>
         <div className="opening-media" data-hero-aperture>
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img data-hero-inner data-testid="hero-poster" src="/media/msd/hero/hero-wide.webp"
@@ -67,19 +88,29 @@ export function OpeningScene() {
         <div className="opening-copy">
           <p className="eyebrow on-dark">CBSE Affiliation No. {school.affiliationNo}</p>
           <h1 data-hero-title>M.S.D.<br />Public School</h1>
-          <p className="opening-place">{school.place}</p>
-          <p className="opening-motto">{school.motto}</p>
-          <div className="hero-actions">
+          <p className="opening-place" data-hero-fade>{school.place}</p>
+          <p className="opening-motto" data-hero-fade>{school.motto}</p>
+          <div className="hero-actions" data-hero-fade>
             <Link className="btn" href="/about-us/admission/" data-testid="hero-admission">Admission →</Link>
             <Link className="btn ghost" href="/about/">About the School</Link>
           </div>
         </div>
-        {!settled && (
-          <button type="button" className="skip-intro" onClick={() => tl.current?.progress(1)}>
+      </div>
+      {!introDone && (
+        <div className="intro-overlay" data-intro-overlay aria-hidden="true">
+          <div className="intro-photo" data-intro-photo-wrap>
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img data-intro-photo="0" src="/media/msd/hero/still-a.webp" alt="" />
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img data-intro-photo="1" src="/media/msd/welcome-primary.webp" alt="" />
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img data-intro-photo="2" src="/media/msd/hero/hero-wide.webp" alt="" />
+          </div>
+          <button type="button" className="intro-skip" onClick={() => tl.current?.progress(1)}>
             Skip intro
           </button>
-        )}
-      </div>
+        </div>
+      )}
       <div className="opening-foot" aria-hidden="true">
         <span>Explore ↓</span>
         <span>A school day, unfolding</span>
@@ -246,5 +277,101 @@ export function GalleryLightbox({ images }: { images: string[] }) {
         </div>
       )}
     </>
+  );
+}
+
+export function HelixCanvas() {
+  const ref = useRef<HTMLCanvasElement>(null);
+  const reduce = useReducedMotion();
+  useEffect(() => {
+    const canvas = ref.current;
+    if (!canvas) return;
+    const ctx = canvas.getContext("2d");
+    if (!ctx) return;
+    let raf = 0;
+    let progress = 0;
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const resize = () => {
+      canvas.width = canvas.clientWidth * dpr;
+      canvas.height = canvas.clientHeight * dpr;
+    };
+    resize();
+    window.addEventListener("resize", resize);
+    const trigger = ScrollTrigger.create({
+      trigger: canvas.parentElement,
+      start: "top bottom", end: "bottom top",
+      onUpdate: (self) => { progress = self.progress; },
+    });
+    const bokeh = Array.from({ length: 26 }, (_, i) => ({
+      x: ((i * 37.7) % 100) / 100, y: ((i * 53.3) % 100) / 100,
+      r: 14 + ((i * 29) % 46), a: 0.03 + ((i * 13) % 10) / 220,
+    }));
+    const draw = (time: number) => {
+      const W = canvas.width, H = canvas.height;
+      ctx.clearRect(0, 0, W, H);
+      for (const b of bokeh) {
+        const g = ctx.createRadialGradient(b.x * W, b.y * H, 0, b.x * W, b.y * H, b.r * dpr);
+        g.addColorStop(0, `rgba(243,196,92,${b.a})`);
+        g.addColorStop(1, "rgba(243,196,92,0)");
+        ctx.fillStyle = g;
+        ctx.beginPath(); ctx.arc(b.x * W, b.y * H, b.r * dpr, 0, Math.PI * 2); ctx.fill();
+      }
+      const angle = progress * Math.PI * 4 + (reduce ? 0 : time * 0.00006);
+      const cx = W * 0.78, amp = Math.min(W * 0.13, 190 * dpr);
+      const turns = 3.2, N = 150;
+      const pts: { x: number; y: number; z: number; s: number }[] = [];
+      for (let i = 0; i <= N; i++) {
+        const t = i / N;
+        const y = H * 0.04 + t * H * 0.92;
+        const ph = t * turns * Math.PI * 2 + angle;
+        for (const off of [0, Math.PI]) {
+          const x = cx + Math.sin(ph + off) * amp;
+          const z = Math.cos(ph + off);
+          pts.push({ x, y, z, s: 1 });
+        }
+        if (i % 5 === 0) {
+          for (let k = 1; k < 7; k++) {
+            const f = k / 7;
+            const x = cx + Math.sin(ph) * amp * (1 - f) + Math.sin(ph + Math.PI) * amp * f;
+            const z = Math.cos(ph) * (1 - f) + Math.cos(ph + Math.PI) * f;
+            pts.push({ x, y, z, s: 0.55 });
+          }
+        }
+      }
+      pts.sort((a, b) => a.z - b.z);
+      for (const p of pts) {
+        const depth = (p.z + 1) / 2;
+        const r = (0.9 + depth * 2.1) * p.s * dpr;
+        ctx.fillStyle = `rgba(243,196,92,${0.14 + depth * 0.72})`;
+        ctx.beginPath(); ctx.arc(p.x, p.y, r, 0, Math.PI * 2); ctx.fill();
+      }
+      if (!reduce) raf = requestAnimationFrame(draw);
+    };
+    raf = requestAnimationFrame(draw);
+    return () => { cancelAnimationFrame(raf); trigger.kill(); window.removeEventListener("resize", resize); };
+  }, [reduce]);
+  return (
+    <div className="helix-wrap" aria-hidden="true">
+      <canvas ref={ref} />
+    </div>
+  );
+}
+
+export function WordScrub({ text, className }: { text: string; className?: string }) {
+  const ref = useRef<HTMLParagraphElement>(null);
+  const reduce = useReducedMotion();
+  useGSAP(() => {
+    if (reduce || !ref.current) return;
+    gsap.to(ref.current.querySelectorAll(".w"), {
+      opacity: 1, stagger: 0.06, ease: "none",
+      scrollTrigger: { trigger: ref.current, start: "top 82%", end: "bottom 45%", scrub: 0.4 },
+    });
+  }, { scope: ref, dependencies: [reduce] });
+  return (
+    <p ref={ref} className={`word-scrub ${className || ""}`}>
+      {text.split(" ").map((w, i) => (
+        <span key={i} className="w" style={reduce ? { opacity: 1 } : undefined}>{w} </span>
+      ))}
+    </p>
   );
 }

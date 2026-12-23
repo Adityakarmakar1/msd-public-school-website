@@ -2,7 +2,7 @@ import Link from "next/link";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import { Reveal } from "@/components/Motion";
-import { OpeningScene, StoryV3, ProgrammeIndex } from "@/components/HomeV3";
+import { OpeningScene, StoryV3, ProgrammeIndex, HelixCanvas, WordScrub } from "@/components/HomeV3";
 import { newsPosts, school } from "@/lib/content";
 import { galleryImages } from "@/lib/media";
 
@@ -62,6 +62,17 @@ export default function Home() {
       <main id="main">
         <OpeningScene />
 
+        <div className="marquee" aria-hidden="true">
+          <div className="marquee-track">
+            {[0, 1].map((dup) => (
+              <span key={dup}>
+                Enter to Learn, Depart to Serve <i>✦</i> Care <i>✦</i> Compassion <i>✦</i>
+                Commitment <i>✦</i> Discipline <i>✦</i> Creative Vision <i>✦</i>
+              </span>
+            ))}
+          </div>
+        </div>
+
         {/* Welcome / Aims */}
         <section className="section">
           <div className="wrap aims-grid">
@@ -77,11 +88,7 @@ export default function Home() {
               <p className="eyebrow">Welcome</p>
               <h2>Aims</h2>
               <div className="thread-rule" aria-hidden="true" />
-              <p className="lede">
-                The school aims to instill in each student strong ethics and moral values,
-                and to develop a technology-savvy personality that equips them with the best
-                of what the world has to offer. We prepare the future in the way we live each day.
-              </p>
+              <WordScrub className="lede" text="The school aims to instill in each student strong ethics and moral values, and to develop a technology-savvy personality that equips them with the best of what the world has to offer. We prepare the future in the way we live each day." />
               <p>
                 <Link href="/about/" style={{ fontWeight: 800, color: "var(--gold-dark)" }}>
                   Vision, mission and the M.S.D.P.S. Advantage →
@@ -93,6 +100,7 @@ export default function Home() {
 
         {/* Story */}
         <section className="section story" id="school-journey">
+          <HelixCanvas />
           <div className="wrap">
             <p className="eyebrow on-dark">The school journey</p>
             <h2>Vision, Mission &amp; Learning</h2>
@@ -110,7 +118,7 @@ export default function Home() {
         </section>
 
         {/* Campus matrix */}
-        <section className="section paper">
+        <section className="section paper stack-panel">
           <div className="wrap">
             <div style={{ display: "flex", justifyContent: "space-between", alignItems: "baseline", flexWrap: "wrap", gap: 16 }}>
               <div>
@@ -160,7 +168,7 @@ export default function Home() {
         </section>
 
         {/* Gallery preview */}
-        <section className="section paper">
+        <section className="section paper stack-panel">
           <div className="wrap">
             <div style={{ display: "flex", justifyContent: "space-between", alignItems: "baseline", flexWrap: "wrap", gap: 16 }}>
               <div>
