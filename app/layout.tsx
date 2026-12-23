@@ -22,6 +22,11 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
     <html lang="en" className={`${display.variable} ${body.variable}`}>
+      <head>
+        <link rel="preload" as="image" href="/media/msd/hero/still-a.webp" />
+        <link rel="preload" as="image" href="/media/msd/welcome-primary.webp" />
+        <link rel="preload" as="image" href="/media/msd/hero/hero-wide.webp" />
+      </head>
       <body>
         <a className="skip-link" href="#main">Skip to content</a>
         {children}
