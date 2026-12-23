@@ -76,39 +76,63 @@ export default function Header({ solid = false }: { solid?: boolean }) {
       </header>
 
       {mobile && (
-        <div className="mobile-menu" role="dialog" aria-modal="true" aria-label="Menu">
-          <div className="mobile-menu-head">
-            <span className="serif" style={{ fontSize: 22 }}>{school.name}</span>
-            <button type="button" className="menu-button" style={{ color: "#fff" }}
-              aria-label="Close menu" onClick={() => setMobile(false)}>✕</button>
+        <div className="mobile-menu v2" role="dialog" aria-modal="true" aria-label="Menu">
+          <div className="mm-head">
+            <span className="mm-brand">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src="/logo.svg" alt="" aria-hidden="true" />
+              <span>{school.name}<small>{school.place}</small></span>
+            </span>
+            <button type="button" className="mm-close" aria-label="Close menu"
+              onClick={() => setMobile(false)}>✕</button>
           </div>
-          {nav.map((item) =>
-            item.children ? (
-              <div key={item.label} className="mobile-group">
-                <button type="button" aria-expanded={mobileGroup === item.label}
-                  onClick={() => setMobileGroup(mobileGroup === item.label ? null : item.label)}>
-                  {item.label} <span aria-hidden="true">{mobileGroup === item.label ? "−" : "+"}</span>
-                </button>
-                {mobileGroup === item.label && (
-                  <div className="sub">
-                    {item.children.map((c) => (
-                      <Link key={c.href} href={c.href} onClick={() => setMobile(false)}>{c.label}</Link>
-                    ))}
-                  </div>
-                )}
-              </div>
-            ) : (
-              <Link key={item.label} className="mobile-single" href={item.href!}
-                onClick={() => setMobile(false)}>{item.label}</Link>
-            )
-          )}
-          <p style={{ marginTop: 32 }}>
-            <Link href="/about-us/admission/" className="btn" onClick={() => setMobile(false)}>Admission</Link>
-          </p>
-          <p style={{ color: "#cfd8e4" }}>
-            <a href={school.phoneHref}>{school.phoneDisplay}</a><br />
-            <a href={`mailto:${school.email}`}>{school.email}</a>
-          </p>
+
+          <div className="mm-photos" aria-hidden="true">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src="/media/msd/hero/still-a.webp" alt="" />
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src="/media/msd/welcome-primary.webp" alt="" />
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src="/media/msd/story/advantage.webp" alt="" />
+          </div>
+          <p className="mm-motto">{school.motto}</p>
+
+          <nav className="mm-nav" aria-label="Mobile navigation">
+            {nav.map((item, i) =>
+              item.children ? (
+                <div key={item.label} className={`mm-item tone-${i % 4}`} style={{ animationDelay: `${i * 55}ms` }}>
+                  <button type="button" aria-expanded={mobileGroup === item.label}
+                    onClick={() => setMobileGroup(mobileGroup === item.label ? null : item.label)}>
+                    <span className="mm-num">{String(i + 1).padStart(2, "0")}</span>
+                    <span className="mm-label">{item.label}</span>
+                    <span className="mm-arrow" aria-hidden="true">{mobileGroup === item.label ? "−" : "+"}</span>
+                  </button>
+                  {mobileGroup === item.label && (
+                    <div className="mm-sub">
+                      {item.children.map((c) => (
+                        <Link key={c.href} href={c.href} onClick={() => setMobile(false)}>{c.label}</Link>
+                      ))}
+                    </div>
+                  )}
+                </div>
+              ) : (
+                <div key={item.label} className={`mm-item tone-${i % 4}`} style={{ animationDelay: `${i * 55}ms` }}>
+                  <Link href={item.href!} onClick={() => setMobile(false)}>
+                    <span className="mm-num">{String(i + 1).padStart(2, "0")}</span>
+                    <span className="mm-label">{item.label}</span>
+                    <span className="mm-arrow" aria-hidden="true">→</span>
+                  </Link>
+                </div>
+              )
+            )}
+          </nav>
+
+          <div className="mm-foot">
+            <Link href="/about-us/admission/" className="mm-cta" onClick={() => setMobile(false)}>
+              Admission →
+            </Link>
+            <a href={school.phoneHref} className="mm-call">Call {school.phoneDisplay}</a>
+          </div>
         </div>
       )}
     </>
