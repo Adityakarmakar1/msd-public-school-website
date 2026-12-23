@@ -50,6 +50,9 @@ const campus = [
   { title: "Transport", href: "/school-life/transport/", cls: "tile-transport", image: "/media/msd/facilities/transport.webp",
     alt: "Students seated in rows in the school courtyard",
     text: "The school’s own bus fleet from surrounding areas, with safety features and GPRS." },
+  { title: "Gallery", href: "/gallery/", cls: "tile-gallery", image: "/media/msd/story/advantage.webp",
+    alt: "Students performing on the school stage",
+    text: "Celebrations, classrooms and assemblies — school life in frame." },
 ];
 
 export default function Home() {

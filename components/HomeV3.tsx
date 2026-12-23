@@ -174,11 +174,11 @@ export function ProgrammeIndex({ items }: { items: { title: string; image: strin
   return (
     <div className="programme-grid">
       <div className="programme-preview" aria-hidden="true">
-        <AnimatePresence mode="wait">
+        <AnimatePresence initial={false}>
           <motion.img key={selected} src={items[selected].image} alt=""
             initial={reduce ? false : { opacity: 0, scale: 1.035 }}
             animate={{ opacity: 1, scale: 1 }}
-            exit={reduce ? undefined : { opacity: 0 }}
+            exit={reduce ? undefined : { opacity: 0, transition: { duration: 0.32, delay: 0.05 } }}
             transition={{ duration: 0.32, ease }} />
         </AnimatePresence>
       </div>
