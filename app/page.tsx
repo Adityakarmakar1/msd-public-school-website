@@ -2,7 +2,7 @@ import Link from "next/link";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import { Reveal } from "@/components/Motion";
-import { OpeningScene, StoryV3, ProgrammeIndex, HelixCanvas, WordScrub } from "@/components/HomeV3";
+import { OpeningScene, StoryV3, ProgrammeIndex, HelixCanvas, WordScrub, DotRail, Companion } from "@/components/HomeV3";
 import { newsPosts, school } from "@/lib/content";
 import { galleryImages } from "@/lib/media";
 
@@ -74,7 +74,7 @@ export default function Home() {
         </div>
 
         {/* Welcome / Aims */}
-        <section className="section">
+        <section className="section" id="welcome">
           <div className="wrap aims-grid">
             <div className="aims-media">
               {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -109,7 +109,7 @@ export default function Home() {
         </section>
 
         {/* Programme index */}
-        <section className="section">
+        <section className="section" id="programme">
           <div className="wrap">
             <p className="eyebrow">Our learn-based programme</p>
             <h2 style={{ fontSize: "clamp(40px,5.5vw,82px)", margin: "12px 0 40px" }}>Why choose us</h2>
@@ -117,8 +117,34 @@ export default function Home() {
           </div>
         </section>
 
+
+        {/* Explore — tactile numbered cards */}
+        <section className="section" id="explore" style={{ paddingTop: 0 }}>
+          <div className="wrap">
+            <p className="eyebrow">Start here</p>
+            <h2 style={{ fontSize: "clamp(40px,5.5vw,82px)", margin: "12px 0 40px" }}>Explore the school</h2>
+            <div className="explore-grid">
+              {[
+                { n: "01", t: "Admission", d: "Session April–March, registration from December, test and interview on merit.", href: "/about-us/admission/", c: "card-gold" },
+                { n: "02", t: "About & Aims", d: "Vision, mission and the M.S.D.P.S. Advantage.", href: "/about/", c: "card-cream" },
+                { n: "03", t: "Campus", d: "Classrooms, science and computer labs, library and transport.", href: "/infrastructure/", c: "card-sky" },
+                { n: "04", t: "School Rules", d: "General rules and a request to parents.", href: "/school-rules/", c: "card-sage" },
+                { n: "05", t: "Gallery", d: "Celebrations, classrooms and assemblies in frame.", href: "/gallery/", c: "card-blush" },
+                { n: "06", t: "Disclosure", d: "Mandatory Public Disclosure, affiliation and documents.", href: "/mandatory-public-disclosure/", c: "card-navy" },
+              ].map((c) => (
+                <Link key={c.n} className={`explore-card ${c.c}`} href={c.href}>
+                  <span className="num">{c.n}</span>
+                  <h3>{c.t}</h3>
+                  <p>{c.d}</p>
+                  <span className="go" aria-hidden="true">→</span>
+                </Link>
+              ))}
+            </div>
+          </div>
+        </section>
+
         {/* Campus matrix */}
-        <section className="section paper stack-panel">
+        <section className="section paper stack-panel" id="campus">
           <div className="wrap">
             <div style={{ display: "flex", justifyContent: "space-between", alignItems: "baseline", flexWrap: "wrap", gap: 16 }}>
               <div>
@@ -168,7 +194,7 @@ export default function Home() {
         </section>
 
         {/* Gallery preview */}
-        <section className="section paper stack-panel">
+        <section className="section paper stack-panel" id="gallery">
           <div className="wrap">
             <div style={{ display: "flex", justifyContent: "space-between", alignItems: "baseline", flexWrap: "wrap", gap: 16 }}>
               <div>
@@ -189,7 +215,7 @@ export default function Home() {
         </section>
 
         {/* News ledger */}
-        <section className="section">
+        <section className="section" id="news">
           <div className="wrap">
             <p className="eyebrow">Keep updated</p>
             <h2 style={{ fontSize: "clamp(40px,5.5vw,82px)", margin: "12px 0 40px" }}>News &amp; events</h2>
@@ -210,6 +236,9 @@ export default function Home() {
         </section>
 
         {/* Admissions closing */}
+        <svg className="arc-divider" viewBox="0 0 1440 70" preserveAspectRatio="none" aria-hidden="true">
+          <path d="M0,70 C360,0 1080,0 1440,70 L1440,70 L0,70 Z" fill="#081B2A" />
+        </svg>
         <section className="closing">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src="/media/msd/closing/campus.webp" alt="" aria-hidden="true" loading="lazy" />
@@ -227,6 +256,12 @@ export default function Home() {
                 <Link className="btn" href="/about-us/admission/">Admission information</Link>
                 <a className="btn ghost" href={school.phoneHref}>Call {school.phoneDisplay}</a>
               </div>
+              <div className="chip-row">
+                <Link className="tilt-chip chip-gold" href="/about-us/admission/">Admission</Link>
+                <Link className="tilt-chip chip-cream" href="/gallery/">Gallery</Link>
+                <Link className="tilt-chip chip-sky" href="/school-life/transport/">Transport</Link>
+                <Link className="tilt-chip chip-sage" href="/contact-us/">Visit us</Link>
+              </div>
               <div className="gold-underline" aria-hidden="true" />
               <div className="trust-strip">
                 <span>CBSE Affiliation No. <strong>{school.affiliationNo}</strong></span>
@@ -238,6 +273,16 @@ export default function Home() {
           </div>
         </section>
       </main>
+      <DotRail items={[
+        { id: "welcome", label: "Welcome" },
+        { id: "school-journey", label: "Journey" },
+        { id: "programme", label: "Programme" },
+        { id: "explore", label: "Explore" },
+        { id: "campus", label: "Campus" },
+        { id: "gallery", label: "Gallery" },
+        { id: "news", label: "News" },
+      ]} />
+      <Companion />
       <Footer />
     </>
   );

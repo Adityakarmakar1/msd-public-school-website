@@ -85,6 +85,7 @@ export function OpeningScene() {
         <img className="opening-still" data-opening-still src="/media/msd/hero/still-a.webp" alt="" aria-hidden="true" />
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img className="opening-still b" data-opening-still src="/media/msd/hero/still-b.webp" alt="" aria-hidden="true" />
+        <span className="sticker hero-sticker">Registration opens in December</span>
         <div className="opening-copy">
           <p className="eyebrow on-dark">CBSE Affiliation No. {school.affiliationNo}</p>
           <h1 data-hero-title>M.S.D.<br />Public School</h1>
@@ -373,5 +374,44 @@ export function WordScrub({ text, className }: { text: string; className?: strin
         <span key={i} className="w" style={reduce ? { opacity: 1 } : undefined}>{w} </span>
       ))}
     </p>
+  );
+}
+
+export function DotRail({ items }: { items: { id: string; label: string }[] }) {
+  const [active, setActive] = useState(items[0]?.id);
+  useEffect(() => {
+    const io = new IntersectionObserver((entries) => {
+      for (const e of entries) if (e.isIntersecting) setActive(e.target.id);
+    }, { rootMargin: "-40% 0px -50% 0px" });
+    items.forEach(({ id }) => { const el = document.getElementById(id); if (el) io.observe(el); });
+    return () => io.disconnect();
+  }, [items]);
+  return (
+    <nav className="dot-rail" aria-label="Page sections">
+      {items.map(({ id, label }) => (
+        <a key={id} href={`#${id}`} className={active === id ? "active" : ""}
+          aria-label={label} aria-current={active === id ? "true" : undefined}>
+          <span>{label}</span>
+        </a>
+      ))}
+    </nav>
+  );
+}
+
+export function Companion() {
+  const [show, setShow] = useState(false);
+  useEffect(() => {
+    const onScroll = () => setShow(window.scrollY > window.innerHeight * 0.85);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+  if (!show) return null;
+  return (
+    <a className="companion" href="/about-us/admission/" aria-label="Admission information">
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img src="/logo.svg" alt="" aria-hidden="true" />
+      Admission →
+    </a>
   );
 }
