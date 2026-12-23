@@ -1,0 +1,489 @@
+{
+ "curated": [
+  {
+   "id": "hero/hero-wide",
+   "file": "/media/msd/hero/hero-wide.webp",
+   "source": "msdpublicschoolsidki.in/wp-content/uploads/2024/09/417458470_890404123091057_8630193284897770882_n.jpg",
+   "sourceIndex": 34,
+   "width": 1800,
+   "height": 1204,
+   "bytes": 180622
+  },
+  {
+   "id": "hero/hero-mobile",
+   "file": "/media/msd/hero/hero-mobile.webp",
+   "source": "msdpublicschoolsidki.in/wp-content/uploads/2024/09/417397485_890404063091063_8092619542057876576_n.jpg",
+   "sourceIndex": 31,
+   "width": 1000,
+   "height": 563,
+   "bytes": 92122
+  },
+  {
+   "id": "hero/still-a",
+   "file": "/media/msd/hero/still-a.webp",
+   "source": "msdpublicschoolsidki.in/wp-content/uploads/2024/09/312719382_553953636736109_7009845210619779435_n.jpg",
+   "sourceIndex": 0,
+   "width": 900,
+   "height": 675,
+   "bytes": 111194
+  },
+  {
+   "id": "hero/still-b",
+   "file": "/media/msd/hero/still-b.webp",
+   "source": "msdpublicschoolsidki.in/wp-content/uploads/2024/09/371912825_792096476255156_9198845902292773334_n.jpg",
+   "sourceIndex": 11,
+   "width": 900,
+   "height": 404,
+   "bytes": 43500
+  },
+  {
+   "id": "welcome-primary",
+   "file": "/media/msd/welcome-primary.webp",
+   "source": "msdpublicschoolsidki.in/wp-content/uploads/2024/09/372672930_792096382921832_3121227812516680032_n.jpg",
+   "sourceIndex": 12,
+   "width": 1156,
+   "height": 520,
+   "bytes": 53130
+  },
+  {
+   "id": "welcome-secondary",
+   "file": "/media/msd/welcome-secondary.webp",
+   "source": "msdpublicschoolsidki.in/wp-content/uploads/2024/09/422676493_890402236424579_3024551344305912694_n.jpg",
+   "sourceIndex": 45,
+   "width": 720,
+   "height": 960,
+   "bytes": 112930
+  },
+  {
+   "id": "story/vision",
+   "file": "/media/msd/story/vision.webp",
+   "source": "msdpublicschoolsidki.in/wp-content/uploads/2024/09/417458470_890404123091057_8630193284897770882_n.jpg",
+   "sourceIndex": 34,
+   "width": 1400,
+   "height": 936,
+   "bytes": 127954
+  },
+  {
+   "id": "story/science",
+   "file": "/media/msd/story/science.webp",
+   "source": "msdpublicschoolsidki.in/wp-content/uploads/2024/09/374214003_792138842917586_7679986942304162589_n.jpg",
+   "sourceIndex": 18,
+   "width": 1040,
+   "height": 480,
+   "bytes": 60486
+  },
+  {
+   "id": "story/library",
+   "file": "/media/msd/story/library.webp",
+   "source": "msdpublicschoolsidki.in/wp-content/uploads/2024/09/373485161_792096449588492_7586468440500972993_n.jpg",
+   "sourceIndex": 13,
+   "width": 1156,
+   "height": 520,
+   "bytes": 59662
+  },
+  {
+   "id": "story/advantage",
+   "file": "/media/msd/story/advantage.webp",
+   "source": "msdpublicschoolsidki.in/wp-content/uploads/2024/09/417463770_890404159757720_4068420367360775450_n.jpg",
+   "sourceIndex": 35,
+   "width": 1400,
+   "height": 1050,
+   "bytes": 255958
+  },
+  {
+   "id": "facilities/infrastructure",
+   "file": "/media/msd/facilities/infrastructure.webp",
+   "source": "msdpublicschoolsidki.in/wp-content/uploads/2024/09/417458470_890404123091057_8630193284897770882_n.jpg",
+   "sourceIndex": 34,
+   "width": 1500,
+   "height": 1003,
+   "bytes": 139808
+  },
+  {
+   "id": "facilities/science",
+   "file": "/media/msd/facilities/science.webp",
+   "source": "msdpublicschoolsidki.in/wp-content/uploads/2024/09/374282226_792138819584255_7239620412123926734_n.jpg",
+   "sourceIndex": 20,
+   "width": 1040,
+   "height": 480,
+   "bytes": 62300
+  },
+  {
+   "id": "facilities/library",
+   "file": "/media/msd/facilities/library.webp",
+   "source": "msdpublicschoolsidki.in/wp-content/uploads/2024/09/374460320_792096752921795_7924751258169010668_n.jpg",
+   "sourceIndex": 21,
+   "width": 1040,
+   "height": 780,
+   "bytes": 56262
+  },
+  {
+   "id": "facilities/computer",
+   "file": "/media/msd/facilities/computer.webp",
+   "source": "msdpublicschoolsidki.in/wp-content/uploads/2024/09/406006718_849228330541970_5271044475635123776_n-1.jpg",
+   "sourceIndex": 24,
+   "width": 1100,
+   "height": 619,
+   "bytes": 60918
+  },
+  {
+   "id": "facilities/transport",
+   "file": "/media/msd/facilities/transport.webp",
+   "source": "msdpublicschoolsidki.in/wp-content/uploads/2024/09/417397485_890404063091063_8092619542057876576_n.jpg",
+   "sourceIndex": 31,
+   "width": 1300,
+   "height": 732,
+   "bytes": 138024
+  },
+  {
+   "id": "programme/curriculum",
+   "file": "/media/msd/programme/curriculum.webp",
+   "source": "msdpublicschoolsidki.in/wp-content/uploads/2024/09/371912825_792096476255156_9198845902292773334_n.jpg",
+   "sourceIndex": 11,
+   "width": 1156,
+   "height": 520,
+   "bytes": 63604
+  },
+  {
+   "id": "programme/support",
+   "file": "/media/msd/programme/support.webp",
+   "source": "msdpublicschoolsidki.in/wp-content/uploads/2024/09/369804469_792147419583395_4767180642903160805_n.jpg",
+   "sourceIndex": 7,
+   "width": 652,
+   "height": 1156,
+   "bytes": 52168
+  },
+  {
+   "id": "programme/people",
+   "file": "/media/msd/programme/people.webp",
+   "source": "msdpublicschoolsidki.in/wp-content/uploads/2024/09/419044618_890403973091072_8217240325542860668_n.jpg",
+   "sourceIndex": 43,
+   "width": 1300,
+   "height": 975,
+   "bytes": 245980
+  },
+  {
+   "id": "programme/early",
+   "file": "/media/msd/programme/early.webp",
+   "source": "msdpublicschoolsidki.in/wp-content/uploads/2024/09/369728233_792147369583400_5180953836622571422_n.jpg",
+   "sourceIndex": 3,
+   "width": 1156,
+   "height": 652,
+   "bytes": 65480
+  },
+  {
+   "id": "programme/auditorium",
+   "file": "/media/msd/programme/auditorium.webp",
+   "source": "msdpublicschoolsidki.in/wp-content/uploads/2024/09/417463770_890404159757720_4068420367360775450_n.jpg",
+   "sourceIndex": 35,
+   "width": 1300,
+   "height": 975,
+   "bytes": 227394
+  },
+  {
+   "id": "programme/middle",
+   "file": "/media/msd/programme/middle.webp",
+   "source": "msdpublicschoolsidki.in/wp-content/uploads/2024/09/406016351_849228503875286_331424126686888389_n.jpg",
+   "sourceIndex": 29,
+   "width": 1200,
+   "height": 676,
+   "bytes": 93700
+  },
+  {
+   "id": "leadership/desk",
+   "file": "/media/msd/leadership/desk.webp",
+   "source": "msdpublicschoolsidki.in/wp-content/uploads/2024/09/419044618_890403973091072_8217240325542860668_n.jpg",
+   "sourceIndex": 43,
+   "width": 1400,
+   "height": 1050,
+   "bytes": 274186
+  },
+  {
+   "id": "closing/campus",
+   "file": "/media/msd/closing/campus.webp",
+   "source": "msdpublicschoolsidki.in/wp-content/uploads/2024/09/417397485_890404063091063_8092619542057876576_n.jpg",
+   "sourceIndex": 31,
+   "width": 1600,
+   "height": 901,
+   "bytes": 185874
+  }
+ ],
+ "gallery": [
+  {
+   "file": "/media/msd/gallery/g00.webp",
+   "source": "312719382_553953636736109_7009845210619779435_n.jpg",
+   "width": 1100,
+   "height": 825
+  },
+  {
+   "file": "/media/msd/gallery/g01.webp",
+   "source": "313199385_553952386736234_5291306836012129152_n.jpg",
+   "width": 960,
+   "height": 720
+  },
+  {
+   "file": "/media/msd/gallery/g02.webp",
+   "source": "369727707_792138812917589_2592808772984878251_n.jpg",
+   "width": 1040,
+   "height": 480
+  },
+  {
+   "file": "/media/msd/gallery/g03.webp",
+   "source": "369728233_792147369583400_5180953836622571422_n.jpg",
+   "width": 1100,
+   "height": 620
+  },
+  {
+   "file": "/media/msd/gallery/g04.webp",
+   "source": "369730889_792147392916731_3470773228241202300_n.jpg",
+   "width": 1100,
+   "height": 620
+  },
+  {
+   "file": "/media/msd/gallery/g05.webp",
+   "source": "369732109_792147376250066_8403181951660255306_n.jpg",
+   "width": 1032,
+   "height": 581
+  },
+  {
+   "file": "/media/msd/gallery/g06.webp",
+   "source": "369735108_792147302916740_1104385463806253760_n.jpg",
+   "width": 1032,
+   "height": 581
+  },
+  {
+   "file": "/media/msd/gallery/g07.webp",
+   "source": "369804469_792147419583395_4767180642903160805_n.jpg",
+   "width": 652,
+   "height": 1156
+  },
+  {
+   "file": "/media/msd/gallery/g08.webp",
+   "source": "369805541_792138849584252_3826448729616842893_n.jpg",
+   "width": 1040,
+   "height": 480
+  },
+  {
+   "file": "/media/msd/gallery/g09.webp",
+   "source": "369807688_792138706250933_3450671240234853728_n.jpg",
+   "width": 1040,
+   "height": 488
+  },
+  {
+   "file": "/media/msd/gallery/g10.webp",
+   "source": "371366573_792096359588501_833599042678557220_n.jpg",
+   "width": 520,
+   "height": 1156
+  },
+  {
+   "file": "/media/msd/gallery/g11.webp",
+   "source": "371912825_792096476255156_9198845902292773334_n.jpg",
+   "width": 1100,
+   "height": 494
+  },
+  {
+   "file": "/media/msd/gallery/g12.webp",
+   "source": "372672930_792096382921832_3121227812516680032_n.jpg",
+   "width": 1100,
+   "height": 494
+  },
+  {
+   "file": "/media/msd/gallery/g13.webp",
+   "source": "373485161_792096449588492_7586468440500972993_n.jpg",
+   "width": 1100,
+   "height": 494
+  },
+  {
+   "file": "/media/msd/gallery/g14.webp",
+   "source": "374170810_792138779584259_5036905466010430359_n.jpg",
+   "width": 1040,
+   "height": 480
+  },
+  {
+   "file": "/media/msd/gallery/g15.webp",
+   "source": "374172861_792147409583396_6483147944965445309_n.jpg",
+   "width": 1032,
+   "height": 581
+  },
+  {
+   "file": "/media/msd/gallery/g16.webp",
+   "source": "374176927_792147436250060_2879857794758242561_n.jpg",
+   "width": 1100,
+   "height": 620
+  },
+  {
+   "file": "/media/msd/gallery/g17.webp",
+   "source": "374178862_792147399583397_8374270372656848157_n.jpg",
+   "width": 1032,
+   "height": 581
+  },
+  {
+   "file": "/media/msd/gallery/g18.webp",
+   "source": "374214003_792138842917586_7679986942304162589_n.jpg",
+   "width": 1040,
+   "height": 480
+  },
+  {
+   "file": "/media/msd/gallery/g19.webp",
+   "source": "374260736_792147309583406_2062697301206704279_n.jpg",
+   "width": 1100,
+   "height": 620
+  },
+  {
+   "file": "/media/msd/gallery/g20.webp",
+   "source": "374282226_792138819584255_7239620412123926734_n.jpg",
+   "width": 1040,
+   "height": 480
+  },
+  {
+   "file": "/media/msd/gallery/g21.webp",
+   "source": "374460320_792096752921795_7924751258169010668_n.jpg",
+   "width": 1040,
+   "height": 780
+  },
+  {
+   "file": "/media/msd/gallery/g22.webp",
+   "source": "405787558_849228560541947_5058360875676320903_n.jpg",
+   "width": 902,
+   "height": 1349
+  },
+  {
+   "file": "/media/msd/gallery/g23.webp",
+   "source": "405788303_849228317208638_1645684277003458164_n.jpg",
+   "width": 1100,
+   "height": 688
+  },
+  {
+   "file": "/media/msd/gallery/g24.webp",
+   "source": "406006718_849228330541970_5271044475635123776_n-1.jpg",
+   "width": 1100,
+   "height": 619
+  },
+  {
+   "file": "/media/msd/gallery/g26.webp",
+   "source": "406008844_849228403875296_476087629337394789_n.jpg",
+   "width": 902,
+   "height": 1600
+  },
+  {
+   "file": "/media/msd/gallery/g27.webp",
+   "source": "406008914_849228517208618_447995333594593230_n.jpg",
+   "width": 1100,
+   "height": 619
+  },
+  {
+   "file": "/media/msd/gallery/g28.webp",
+   "source": "406009638_849228267208643_7348108009586739270_n.jpg",
+   "width": 836,
+   "height": 1293
+  },
+  {
+   "file": "/media/msd/gallery/g29.webp",
+   "source": "406016351_849228503875286_331424126686888389_n.jpg",
+   "width": 1100,
+   "height": 619
+  },
+  {
+   "file": "/media/msd/gallery/g30.webp",
+   "source": "417396785_890404029757733_2567717048576671349_n.jpg",
+   "width": 1100,
+   "height": 825
+  },
+  {
+   "file": "/media/msd/gallery/g31.webp",
+   "source": "417397485_890404063091063_8092619542057876576_n.jpg",
+   "width": 1100,
+   "height": 619
+  },
+  {
+   "file": "/media/msd/gallery/g32.webp",
+   "source": "417403851_890404213091048_2216779905984365322_n.jpg",
+   "width": 1100,
+   "height": 825
+  },
+  {
+   "file": "/media/msd/gallery/g33.webp",
+   "source": "417406820_890403959757740_1236016604033550941_n.jpg",
+   "width": 1100,
+   "height": 855
+  },
+  {
+   "file": "/media/msd/gallery/g34.webp",
+   "source": "417458470_890404123091057_8630193284897770882_n.jpg",
+   "width": 1100,
+   "height": 735
+  },
+  {
+   "file": "/media/msd/gallery/g35.webp",
+   "source": "417463770_890404159757720_4068420367360775450_n.jpg",
+   "width": 1100,
+   "height": 825
+  },
+  {
+   "file": "/media/msd/gallery/g36.webp",
+   "source": "417477079_890404263091043_2839660611436785652_n.jpg",
+   "width": 1100,
+   "height": 843
+  },
+  {
+   "file": "/media/msd/gallery/g37.webp",
+   "source": "417487778_890404023091067_3930065169943166554_n.jpg",
+   "width": 1100,
+   "height": 825
+  },
+  {
+   "file": "/media/msd/gallery/g38.webp",
+   "source": "417491724_890403826424420_878509630857329736_n.jpg",
+   "width": 1100,
+   "height": 886
+  },
+  {
+   "file": "/media/msd/gallery/g39.webp",
+   "source": "417522806_890404173091052_8482795353692427153_n.jpg",
+   "width": 1100,
+   "height": 1466
+  },
+  {
+   "file": "/media/msd/gallery/g40.webp",
+   "source": "417543711_890404099757726_2387973514100220251_n.jpg",
+   "width": 1100,
+   "height": 825
+  },
+  {
+   "file": "/media/msd/gallery/g41.webp",
+   "source": "418170723_890403889757747_5134844369237140155_n.jpg",
+   "width": 1100,
+   "height": 825
+  },
+  {
+   "file": "/media/msd/gallery/g42.webp",
+   "source": "418986774_890403773091092_4795772619321841308_n.jpg",
+   "width": 1100,
+   "height": 879
+  },
+  {
+   "file": "/media/msd/gallery/g43.webp",
+   "source": "419044618_890403973091072_8217240325542860668_n.jpg",
+   "width": 1100,
+   "height": 825
+  },
+  {
+   "file": "/media/msd/gallery/g44.webp",
+   "source": "422264735_890679173063552_3228773144476772030_n.jpg",
+   "width": 1100,
+   "height": 668
+  },
+  {
+   "file": "/media/msd/gallery/g45.webp",
+   "source": "422676493_890402236424579_3024551344305912694_n.jpg",
+   "width": 720,
+   "height": 960
+  },
+  {
+   "file": "/media/msd/gallery/g46.webp",
+   "source": "422822187_890402289757907_7991664940941371504_n.jpg",
+   "width": 720,
+   "height": 960
+  }
+ ]
+}

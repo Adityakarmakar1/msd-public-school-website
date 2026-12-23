@@ -23,6 +23,18 @@ npm run build   # production build (all routes static)
 npm test        # content/route integrity checks
 ```
 
+## V3 visual rebuild (23 Dec 2026)
+
+Per `docs/V3_VISUAL_DESIGN.md`: "The Learning Line" — GSAP opening aperture
+timeline (skip/reduced-motion/session-once), four-scene ScrollTrigger story
+stage with gold thread, interactive programme index, asymmetric photo-led
+campus matrix, gallery with keyboard lightbox, editorial news ledger and
+photo closing invitation. Photography is the school's own, scraped at the
+owner's direction from the legacy site gallery (2024/09 uploads; 47 originals,
+46 published after dedupe) and optimized to WebP under `public/media/msd/`
+(source mapping in `content/media-manifest.json`). Consent/approval for
+production use remains in the editorial approval queue.
+
 ## Content rules honoured
 
 - Every legacy URL is kept, honestly emptied, archived, or redirected per the
@@ -38,9 +50,8 @@ npm test        # content/route integrity checks
   2026/2024 PDFs on the existing uploads path until the bytes are migrated.
 - The contact form opens the visitor's own email app — no simulated submission,
   nothing stored by the website.
-- The school crest (`public/logo.svg`, wrapping the supplied logo artwork) is the
-  only imagery until approved campus photographs/video are supplied; the gallery
-  page says so honestly instead of using stock photos.
+- Imagery is the school's own gallery photography (see V3 note above); no stock
+  photos, no AI-generated children, no other school's media.
 
 ## Before production launch (owner approval queue)
 

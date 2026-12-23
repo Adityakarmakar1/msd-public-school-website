@@ -7,6 +7,19 @@ import Disclosure from "@/components/Disclosure";
 import ContactForm from "@/components/ContactForm";
 import { Reveal } from "@/components/Motion";
 import { newsPosts, pages, school } from "@/lib/content";
+import { GalleryLightbox } from "@/components/HomeV3";
+import { galleryImages } from "@/lib/media";
+
+const heroImages: Record<string, string> = {
+  about: "/media/msd/story/vision.webp", principal: "/media/msd/leadership/desk.webp",
+  manager: "/media/msd/leadership/desk.webp", "about-us/admission": "/media/msd/welcome-primary.webp",
+  "school-rules": "/media/msd/story/advantage.webp", infrastructure: "/media/msd/facilities/infrastructure.webp",
+  "science-labs": "/media/msd/facilities/science.webp", "computer-lab": "/media/msd/facilities/computer.webp",
+  library: "/media/msd/facilities/library.webp", "school-life/transport": "/media/msd/facilities/transport.webp",
+  news: "/media/msd/closing/campus.webp", gallery: "/media/msd/story/advantage.webp",
+  "mandatory-public-disclosure": "/media/msd/facilities/infrastructure.webp",
+  "contact-us": "/media/msd/hero/hero-wide.webp",
+};
 
 export function generateStaticParams() {
   return [
@@ -69,12 +82,15 @@ export default async function InteriorPage({ params }: { params: Promise<{ slug:
       <Header />
       <main id="main">
         <section className="page-hero">
-          <div className="wrap">
-            <Reveal>
+          <div className="page-hero-frame">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src={heroImages[path] || "/media/msd/hero/hero-wide.webp"} alt="" aria-hidden="true" />
+            <div className="shade" aria-hidden="true" />
+            <div className="page-hero-copy">
               <p className="eyebrow on-dark">{eyebrow}</p>
               <h1>{title}</h1>
               {intro && <p className="intro">{intro}</p>}
-            </Reveal>
+            </div>
           </div>
         </section>
 
@@ -109,7 +125,9 @@ export default async function InteriorPage({ params }: { params: Promise<{ slug:
               </div>
             )}
 
-            {page && page.status === "empty" && (
+            {page && page.path === "gallery" && <GalleryLightbox images={galleryImages} />}
+
+            {page && page.status === "empty" && page.path !== "gallery" && (
               <div className="empty-state">
                 <p className="eyebrow">Being prepared</p>
                 <p style={{ fontSize: 19 }}>{page.intro}</p>

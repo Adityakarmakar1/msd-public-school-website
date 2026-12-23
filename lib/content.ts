@@ -153,7 +153,7 @@ export const pages: Page[] = [
     intro: "School announcements, newest first. Older posts are kept as an archive with their original dates.",
     sections: [] },
   { path: "gallery", title: "Gallery", eyebrow: "Activities", status: "empty",
-    intro: "Photographs from school life will appear here once the school’s approved originals are supplied for this website. No stock or substitute imagery is used.",
+    intro: "Photographs from the school’s own gallery — celebrations, classrooms, artwork and assemblies at M.S.D. Public School, Sidki.",
     sections: [] },
   { path: "tc", title: "Transfer Certificate", eyebrow: "CBSE documents", status: "empty",
     intro: "Transfer Certificate downloads are not available online at present. For a TC, please contact the school office — see the withdrawal conditions on the Admission page.",

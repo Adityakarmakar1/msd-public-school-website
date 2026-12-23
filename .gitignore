@@ -5,3 +5,6 @@ out/
 *.log
 .DS_Store
 next-env.d.ts
+
+# QA screenshots are binary evidence, kept locally
+/docs/qa/
