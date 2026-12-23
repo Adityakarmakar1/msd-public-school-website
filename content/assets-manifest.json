@@ -1,0 +1,35 @@
+[
+  {
+    "id": "crest",
+    "source": "supplied school logo artwork (portal asset package)",
+    "localPath": "public/logo.svg",
+    "type": "image",
+    "alt": "M.S.D. Public School crest",
+    "rightsConfirmed": false,
+    "note": "212x188 webp wrapped in SVG; replace with approved hi-res source before launch. Crest reads ESTD 1999."
+  },
+  {
+    "id": "gallery-41",
+    "source": "41 linked images on legacy /gallery/",
+    "localPath": null,
+    "type": "image",
+    "rightsConfirmed": false,
+    "note": "Bytes not supplied; gallery page shows honest pending state."
+  },
+  {
+    "id": "media-library-184",
+    "source": "184 WordPress media items (2025/11 IMG_0215-0314, 2025/02 IMG_20161217_*)",
+    "localPath": null,
+    "type": "image",
+    "rightsConfirmed": false,
+    "note": "Not permission to publish all; match/approve individually."
+  },
+  {
+    "id": "hero-film",
+    "source": "to be captured/approved",
+    "localPath": null,
+    "type": "video",
+    "rightsConfirmed": false,
+    "note": "Poster-first typographic hero used until approved footage exists."
+  }
+]

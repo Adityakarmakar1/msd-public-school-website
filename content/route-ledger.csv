@@ -1,0 +1,60 @@
+source_path,disposition,destination,implementation,approval_status
+/,KEEP,/,implemented,pending owner approval
+/about/,KEEP,/about/,implemented,pending owner approval
+/principal/,KEEP,/principal/,implemented,pending owner approval
+/manager/,KEEP,/manager/,implemented,pending owner approval
+/about-us/admission/,KEEP,/about-us/admission/,implemented,pending owner approval
+/school-rules/,KEEP,/school-rules/,implemented,pending owner approval
+/infrastructure/,KEEP,/infrastructure/,implemented,pending owner approval
+/science-labs/,KEEP,/science-labs/,implemented,pending owner approval
+/computer-lab/,KEEP,/computer-lab/,implemented,pending owner approval
+/library/,KEEP,/library/,implemented,pending owner approval
+/school-life/transport/,KEEP,/school-life/transport/,implemented,pending owner approval
+/news/,KEEP,/news/,implemented,pending owner approval
+/gallery/,KEEP,/gallery/,implemented,pending owner approval
+/mandatory-public-disclosure/,KEEP,/mandatory-public-disclosure/,implemented,pending owner approval
+/contact-us/,KEEP,/contact-us/,implemented,pending owner approval
+/category/admission/,KEEP,/category/admission/,implemented,pending owner approval
+/category/uncategorized/,KEEP,/category/uncategorized/,implemented,pending owner approval
+/math-lab/,EMPTY,/math-lab/,honest empty state,content to be supplied
+/music-room/,EMPTY,/music-room/,honest empty state,content to be supplied
+/sports-activities/,EMPTY,/sports-activities/,honest empty state,content to be supplied
+/curriculum/,EMPTY,/curriculum/,honest empty state,content to be supplied
+/exam-schedule/,EMPTY,/exam-schedule/,honest empty state,content to be supplied
+/staff/,EMPTY,/staff/,honest empty state,content to be supplied
+/events,EMPTY,/events,honest empty state,content to be supplied
+/tc/,EMPTY,/tc/,honest empty state,content to be supplied
+/school-life/,EMPTY,/school-life/,honest empty state,content to be supplied
+/admission-2024-25/,ARCHIVE,/admission-2024-25/,archived with original date,assets pending
+/430-2/,ARCHIVE,/430-2/,archived with original date,assets pending
+/about-us/,REVIEW-REDIRECT,/about/,301 redirect in next.config.ts,pending owner approval
+/about-us/at-a-glance/,REVIEW-REDIRECT,/about/,301 redirect in next.config.ts,pending owner approval
+/about-us/vision-and-mission/,REVIEW-REDIRECT,/about/,301 redirect in next.config.ts,pending owner approval
+/about-us/history/,REVIEW-REDIRECT,/about/,301 redirect in next.config.ts,pending owner approval
+/about-us/principals-message/,REVIEW-REDIRECT,/principal/,301 redirect in next.config.ts,pending owner approval
+/about-us/faculty-and-staff/,REVIEW-REDIRECT,/staff/,301 redirect in next.config.ts,pending owner approval
+/about-us/map-and-directions/,REVIEW-REDIRECT,/contact-us/,301 redirect in next.config.ts,pending owner approval
+/about-us/accreditation/,REVIEW-REDIRECT,/mandatory-public-disclosure/,301 redirect in next.config.ts,pending owner approval
+/school-life/after-school/,REVIEW-REDIRECT,/school-life/,301 redirect in next.config.ts,pending owner approval
+/school-life/art/,REVIEW-REDIRECT,/school-life/,301 redirect in next.config.ts,pending owner approval
+/school-life/athletics/,REVIEW-REDIRECT,/sports-activities/,301 redirect in next.config.ts,pending owner approval
+/school-life/school-fee/,REVIEW-REDIRECT,/mandatory-public-disclosure/,301 redirect in next.config.ts,pending owner approval
+/school-life/school-menu/,REVIEW-REDIRECT,/school-life/,301 redirect in next.config.ts,pending owner approval
+/sample-page/,REVIEW-REDIRECT,/about/,301 redirect in next.config.ts,pending owner approval
+/home-alt/,REVIEW-REDIRECT,/,301 redirect in next.config.ts,pending owner approval
+/academics/,REVIEW-REDIRECT,/curriculum/,301 redirect in next.config.ts,pending owner approval
+/academics/single-class-alt/,REVIEW-REDIRECT,/curriculum/,301 redirect in next.config.ts,pending owner approval
+/academics/single-class/,REVIEW-REDIRECT,/curriculum/,301 redirect in next.config.ts,pending owner approval
+/academics/graduate/,REVIEW-REDIRECT,/curriculum/,301 redirect in next.config.ts,pending owner approval
+/academics/middle-school/,REVIEW-REDIRECT,/curriculum/,301 redirect in next.config.ts,pending owner approval
+/academics/elementary/,REVIEW-REDIRECT,/curriculum/,301 redirect in next.config.ts,pending owner approval
+/academics/preschool/,REVIEW-REDIRECT,/curriculum/,301 redirect in next.config.ts,pending owner approval
+/gallery-icon/,REVIEW-REDIRECT,/gallery/,301 redirect in next.config.ts,pending owner approval
+/gallery-alt/,REVIEW-REDIRECT,/gallery/,301 redirect in next.config.ts,pending owner approval
+/contact/,REVIEW-REDIRECT,/contact-us/,301 redirect in next.config.ts,pending owner approval
+/author/admin/,REVIEW-REDIRECT,/news/,301 redirect in next.config.ts,pending owner approval
+/wp-admin,REVIEW,,not exposed by this site,legacy admin decision pending
+/about-us/pupil/,404,,helpful 404 page,confirmed non-existent in source
+/hello-world/,404,,helpful 404 page,confirmed non-existent in source
+/msd-public-school-2/,404,,helpful 404 page,confirmed non-existent in source
+/page-sitemap.xml,404,,helpful 404 page,confirmed non-existent in source
