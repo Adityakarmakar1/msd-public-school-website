@@ -706,3 +706,12 @@ input,textarea,select{background:rgba(255,253,246,.66)!important;border:1px soli
     inset 2px 0 2px rgba(140,200,255,.45),inset -2px 0 2px rgba(255,170,140,.40),
     inset 0 0 0 1px rgba(255,255,255,.28),0 30px 70px rgba(0,0,0,.30)}
 .opening-copy{background:linear-gradient(140deg,rgba(255,255,255,.10),rgba(8,27,42,.16) 48%,rgba(255,255,255,.03))}
+
+/* Liquid glass v3: a touch of blur, keep refraction */
+.site-header .header-inner,.opening-copy,.page-hero-copy,.dropdown,.mobile-menu.v2{
+  -webkit-backdrop-filter:url("#liquid-glass-strong") blur(6px) saturate(1.6) brightness(1.06);
+  backdrop-filter:url("#liquid-glass-strong") blur(6px) saturate(1.6) brightness(1.06)}
+.btn,.explore-card,.mm-item,.tilt-chip,.sticker,.campus-tile .cap,.story-nav a,.companion,.gallery-ribbon a{
+  -webkit-backdrop-filter:url("#liquid-glass") blur(4px) saturate(1.55) brightness(1.05);
+  backdrop-filter:url("#liquid-glass") blur(4px) saturate(1.55) brightness(1.05)}
+.opening-copy{background:linear-gradient(140deg,rgba(255,255,255,.14),rgba(8,27,42,.26) 48%,rgba(255,255,255,.05))}
