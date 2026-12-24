@@ -415,3 +415,21 @@ export function Companion() {
     </a>
   );
 }
+
+export function GlassFX() {
+  useEffect(() => {
+    const els = document.querySelectorAll<HTMLElement>(".explore-card,.btn,.tilt-chip,.campus-tile,.mm-item");
+    const cleanups: (() => void)[] = [];
+    els.forEach((el) => {
+      const move = (e: PointerEvent) => {
+        const r = el.getBoundingClientRect();
+        el.style.setProperty("--mx", `${((e.clientX - r.left) / r.width) * 100}%`);
+        el.style.setProperty("--my", `${((e.clientY - r.top) / r.height) * 100}%`);
+      };
+      el.addEventListener("pointermove", move);
+      cleanups.push(() => el.removeEventListener("pointermove", move));
+    });
+    return () => cleanups.forEach((fn) => fn());
+  }, []);
+  return null;
+}

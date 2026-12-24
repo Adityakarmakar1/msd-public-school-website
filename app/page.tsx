@@ -2,7 +2,7 @@ import Link from "next/link";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import { Reveal } from "@/components/Motion";
-import { OpeningScene, StoryV3, ProgrammeIndex, HelixCanvas, WordScrub, DotRail, Companion } from "@/components/HomeV3";
+import { OpeningScene, StoryV3, ProgrammeIndex, HelixCanvas, WordScrub, DotRail, Companion, GlassFX } from "@/components/HomeV3";
 import { newsPosts, school } from "@/lib/content";
 import { galleryImages } from "@/lib/media";
 
@@ -283,6 +283,7 @@ export default function Home() {
         { id: "news", label: "News" },
       ]} />
       <Companion />
+      <GlassFX />
       <Footer />
     </>
   );
