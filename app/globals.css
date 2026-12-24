@@ -621,3 +621,6 @@ input,textarea,select{background:rgba(255,253,246,.66)!important;border:1px soli
 @media(prefers-reduced-transparency:reduce){
   .btn,.opening-copy,.page-hero-copy,.explore-card,.mm-item,.mobile-menu.v2{backdrop-filter:none;-webkit-backdrop-filter:none}
 }
+.site-header.scrolled .brand-sub,.site-header.solid .brand-sub{color:#9A6A0B}
+.campus-tile .cap{background:linear-gradient(145deg,rgba(8,27,42,.78),rgba(8,27,42,.62));
+  -webkit-backdrop-filter:blur(10px) saturate(1.3);backdrop-filter:blur(10px) saturate(1.3)}
