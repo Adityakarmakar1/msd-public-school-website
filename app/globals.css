@@ -689,3 +689,7 @@ input,textarea,select{background:rgba(255,253,246,.66)!important;border:1px soli
 .mm-item{transition:border-radius .45s cubic-bezier(.34,1.4,.4,1)}
 .mm-item:active{border-radius:28px 18px 30px 20px/22px 30px 20px 28px}
 @media(prefers-reduced-motion:reduce){.btn,.tilt-chip,.explore-card,.mm-item{transition:none}}
+.site-header.scrolled .header-inner,.site-header.solid .header-inner{
+  background:linear-gradient(135deg,rgba(255,255,255,.68),rgba(255,253,246,.44) 55%,rgba(255,255,255,.30))}
+.explore-card::after,.campus-tile::after{
+  background:radial-gradient(340px circle at var(--mx,50%) var(--my,50%),rgba(255,255,255,.32),rgba(255,255,255,.08) 42%,transparent 68%)}

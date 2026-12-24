@@ -46,7 +46,7 @@ export default function Header({ solid = false }: { solid?: boolean }) {
           <filter id="liquid-glass-strong" x="-5%" y="-5%" width="110%" height="110%">
             <feTurbulence type="fractalNoise" baseFrequency="0.006 0.01" numOctaves="2" seed="11" result="noise" />
             <feGaussianBlur in="noise" stdDeviation="1" result="soft" />
-            <feDisplacementMap in="SourceGraphic" in2="soft" scale="42" xChannelSelector="R" yChannelSelector="G" />
+            <feDisplacementMap in="SourceGraphic" in2="soft" scale="28" xChannelSelector="R" yChannelSelector="G" />
           </filter>
         </defs>
       </svg>
