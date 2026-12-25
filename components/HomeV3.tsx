@@ -160,7 +160,23 @@ export function StoryV3({ chapters }: { chapters: Chapter[] }) {
       for (const e of entries) if (e.isIntersecting) setActive(Number((e.target as HTMLElement).dataset.index));
     }, { rootMargin: "-42% 0px -42% 0px" });
     els.forEach((el) => io.observe(el));
-    return () => io.disconnect();
+    const rows = document.querySelectorAll<HTMLElement>(".programme-row");
+    const rio = new IntersectionObserver((entries) => {
+      for (const e of entries) if (e.isIntersecting) e.target.dispatchEvent(new MouseEvent("mouseover", { bubbles: true }));
+    }, { rootMargin: "-45% 0px -45% 0px" });
+    rows.forEach((r) => rio.observe(r));
+    let lastY = window.scrollY;
+    const onScroll = () => {
+      const y = window.scrollY;
+      const header = document.querySelector<HTMLElement>(".site-header");
+      if (header) header.classList.toggle("header-hidden", y > 240 && y > lastY + 4);
+      if (y < lastY - 4 || y <= 240) header?.classList.remove("header-hidden");
+      lastY = y;
+      const bar = document.querySelector<HTMLElement>(".scroll-progress");
+      if (bar) { const t = document.documentElement.scrollHeight - window.innerHeight; bar.style.transform = `scaleX(${t > 0 ? y / t : 0})`; }
+    };
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => { io.disconnect(); rio.disconnect(); window.removeEventListener("scroll", onScroll); };
   }, []);
 
   return (
@@ -431,5 +447,114 @@ export function GlassFX() {
     });
     return () => cleanups.forEach((fn) => fn());
   }, []);
+  return null;
+}
+
+export function ScrollThread() {
+  const ref = useRef<SVGSVGElement>(null);
+  const reduce = useReducedMotion();
+  useEffect(() => {
+    const svg = ref.current;
+    if (!svg) return;
+    const path = svg.querySelector<SVGPathElement>("[data-thread-path]");
+    const glow = svg.querySelector<SVGPathElement>("[data-thread-glow]");
+    const dot = svg.querySelector<SVGCircleElement>("[data-thread-dot]");
+    const halo = svg.querySelector<SVGCircleElement>("[data-thread-halo]");
+    if (!path || !dot || !halo) return;
+    const main = svg.parentElement;
+    if (!main) return;
+    let len = 0;
+    const layout = () => {
+      const h = main.scrollHeight;
+      const w = main.clientWidth;
+      svg.setAttribute("viewBox", `0 0 ${w} ${h}`);
+      svg.style.height = `${h}px`;
+      const mobile = w < 768;
+      const fracs = [0.62, 0.12, 0.5, 0.68, 0.14, 0.5, 0.66, 0.14];
+      const step = 1150;
+      const pts: [number, number][] = [];
+      for (let i = 0, y = 0; y < h + step; i++, y += step) {
+        pts.push([mobile ? 20 : Math.max(40, Math.min(w - 40, w * fracs[i % fracs.length])), Math.min(y, h)]);
+      }
+      let d = `M ${pts[0][0]} ${pts[0][1]}`;
+      for (let i = 1; i < pts.length; i++) {
+        const [x0, y0] = pts[i - 1]; const [x1, y1] = pts[i];
+        const my = (y0 + y1) / 2;
+        d += ` C ${x0} ${my}, ${x1} ${my}, ${x1} ${y1}`;
+      }
+      path.setAttribute("d", d);
+      svg.querySelector("[data-thread-track]")?.setAttribute("d", d);
+      glow?.setAttribute("d", d);
+      len = path.getTotalLength();
+      path.style.strokeDasharray = `${len}`;
+      if (glow) glow.style.strokeDasharray = `${len}`;
+      update();
+    };
+    const update = () => {
+      if (!len) return;
+      const rect = main.getBoundingClientRect();
+      const targetY = Math.min(main.scrollHeight, Math.max(0, -rect.top + window.innerHeight * 0.6));
+      let lo = 0, hi = len;
+      for (let i = 0; i < 24; i++) { const mid = (lo + hi) / 2; (path.getPointAtLength(mid).y < targetY) ? lo = mid : hi = mid; }
+      const drawn = reduce ? len : lo;
+      path.style.strokeDashoffset = `${len - drawn}`;
+      if (glow) glow.style.strokeDashoffset = `${len - drawn}`;
+      const pt = path.getPointAtLength(Math.max(0, drawn - 2));
+      dot.setAttribute("cx", `${pt.x}`); dot.setAttribute("cy", `${pt.y}`);
+      halo.setAttribute("cx", `${pt.x}`); halo.setAttribute("cy", `${pt.y}`);
+    };
+    layout();
+    const ro = new ResizeObserver(layout);
+    ro.observe(main);
+    window.addEventListener("scroll", update, { passive: true });
+    window.addEventListener("resize", layout);
+    return () => { ro.disconnect(); window.removeEventListener("scroll", update); window.removeEventListener("resize", layout); };
+  }, [reduce]);
+  return (
+    <svg ref={ref} className="scroll-thread" aria-hidden="true" preserveAspectRatio="none">
+      <path data-thread-track fill="none" stroke="rgba(216,154,21,.18)" strokeWidth="1.5" strokeLinecap="round" />
+      <path data-thread-glow fill="none" stroke="rgba(216,154,21,.35)" strokeWidth="7" strokeLinecap="round" />
+      <path data-thread-path fill="none" stroke="#D89A15" strokeWidth="2.5" strokeLinecap="round" />
+      <circle data-thread-halo r="13" fill="rgba(216,154,21,.28)" />
+      <circle data-thread-dot r="5.5" fill="#D89A15" stroke="#FFFDF6" strokeWidth="2" />
+    </svg>
+  );
+}
+
+export function PopReveals() {
+  const reduce = useReducedMotion();
+  useEffect(() => {
+    if (reduce) return;
+    const els = document.querySelectorAll<HTMLElement>(
+      "main h2, main .explore-card, main .campus-tile, main .news-row, main .programme-row, main .gallery-ribbon a, main .tilt-chip, main .aims-media, main .leadership img, main blockquote"
+    );
+    els.forEach((el, i) => {
+      el.classList.add("pop-init");
+      el.style.setProperty("--pop-delay", `${(i % 4) * 70}ms`);
+    });
+    const io = new IntersectionObserver((entries) => {
+      for (const e of entries) {
+        if (e.isIntersecting) { e.target.classList.add("pop-in"); io.unobserve(e.target); }
+      }
+    }, { threshold: 0.12, rootMargin: "0px 0px -6% 0px" });
+    els.forEach((el) => io.observe(el));
+    const rows = document.querySelectorAll<HTMLElement>(".programme-row");
+    const rio = new IntersectionObserver((entries) => {
+      for (const e of entries) if (e.isIntersecting) e.target.dispatchEvent(new MouseEvent("mouseover", { bubbles: true }));
+    }, { rootMargin: "-45% 0px -45% 0px" });
+    rows.forEach((r) => rio.observe(r));
+    let lastY = window.scrollY;
+    const onScroll = () => {
+      const y = window.scrollY;
+      const header = document.querySelector<HTMLElement>(".site-header");
+      if (header) header.classList.toggle("header-hidden", y > 240 && y > lastY + 4);
+      if (y < lastY - 4 || y <= 240) header?.classList.remove("header-hidden");
+      lastY = y;
+      const bar = document.querySelector<HTMLElement>(".scroll-progress");
+      if (bar) { const t = document.documentElement.scrollHeight - window.innerHeight; bar.style.transform = `scaleX(${t > 0 ? y / t : 0})`; }
+    };
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => { io.disconnect(); rio.disconnect(); window.removeEventListener("scroll", onScroll); };
+  }, [reduce]);
   return null;
 }

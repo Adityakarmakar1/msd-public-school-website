@@ -2,7 +2,7 @@ import Link from "next/link";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import { Reveal } from "@/components/Motion";
-import { OpeningScene, StoryV3, ProgrammeIndex, HelixCanvas, WordScrub, DotRail, Companion, GlassFX } from "@/components/HomeV3";
+import { OpeningScene, StoryV3, ProgrammeIndex, HelixCanvas, WordScrub, DotRail, Companion, GlassFX, ScrollThread, PopReveals } from "@/components/HomeV3";
 import { newsPosts, school } from "@/lib/content";
 import { galleryImages } from "@/lib/media";
 
@@ -59,7 +59,10 @@ export default function Home() {
   return (
     <>
       <Header />
-      <main id="main">
+      <main id="main" style={{ position: "relative" }}>
+        <div className="scroll-progress" aria-hidden="true" />
+        <ScrollThread />
+        <nav className="side-dock" aria-label="Quick actions"><a href="tel:+918439359002" aria-label="Call the school">☎</a><a className="dock-gold" href="/admission/" aria-label="Admission">→</a><a href="/gallery/" aria-label="Gallery">▦</a></nav>
         <OpeningScene />
 
         <div className="marquee" aria-hidden="true">
@@ -284,6 +287,7 @@ export default function Home() {
       ]} />
       <Companion />
       <GlassFX />
+      <PopReveals />
       <Footer />
     </>
   );
