@@ -906,3 +906,7 @@ body.chat-animating .marquee-track,body.chat-animating .companion,body.chat-anim
 .chat-panel.settled .chat-chips button:nth-child(5){animation-delay:.36s}
 .chat-panel.settled .chat-chips button:nth-child(6){animation-delay:.41s}
 @media(prefers-reduced-motion:reduce){.chat-panel.settled *{animation:none!important}}
+
+/* Top bar always stays */
+.site-header{transform:none!important}
+.site-header.header-hidden{transform:none!important}

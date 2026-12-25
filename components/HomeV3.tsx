@@ -169,8 +169,6 @@ export function StoryV3({ chapters }: { chapters: Chapter[] }) {
     const onScroll = () => {
       const y = window.scrollY;
       const header = document.querySelector<HTMLElement>(".site-header");
-      if (header) header.classList.toggle("header-hidden", y > 240 && y > lastY + 4);
-      if (y < lastY - 4 || y <= 240) header?.classList.remove("header-hidden");
       lastY = y;
       const bar = document.querySelector<HTMLElement>(".scroll-progress");
       if (bar) { const t = document.documentElement.scrollHeight - window.innerHeight; bar.style.transform = `scaleX(${t > 0 ? y / t : 0})`; }
@@ -549,8 +547,6 @@ export function PopReveals() {
     const onScroll = () => {
       const y = window.scrollY;
       const header = document.querySelector<HTMLElement>(".site-header");
-      if (header) header.classList.toggle("header-hidden", y > 240 && y > lastY + 4);
-      if (y < lastY - 4 || y <= 240) header?.classList.remove("header-hidden");
       lastY = y;
       const bar = document.querySelector<HTMLElement>(".scroll-progress");
       if (bar) { const t = document.documentElement.scrollHeight - window.innerHeight; bar.style.transform = `scaleX(${t > 0 ? y / t : 0})`; }
