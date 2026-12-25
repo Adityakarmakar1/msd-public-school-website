@@ -99,12 +99,15 @@ export default function Chatbot() {
     const use = reverse
       ? [...frames].reverse().map((f, i, a) => ({ ...f, offset: i / (a.length - 1) }))
       : frames;
+    panel.style.backdropFilter = "none";
+    (panel.style as CSSStyleDeclaration & { webkitBackdropFilter?: string }).webkitBackdropFilter = "none";
+    const restore = () => { panel.style.backdropFilter = ""; (panel.style as CSSStyleDeclaration & { webkitBackdropFilter?: string }).webkitBackdropFilter = ""; };
     try {
       const anim = panel.animate(use,
-        { duration: reverse ? 460 : 680, easing: reverse ? "cubic-bezier(.5,0,.75,.4)" : "cubic-bezier(.34,1.3,.4,1)", fill: "forwards" });
-      anim.onfinish = () => done?.();
-      window.setTimeout(() => done?.(), reverse ? 560 : 780);
-    } catch { done?.(); }
+        { duration: reverse ? 420 : 560, easing: reverse ? "cubic-bezier(.5,0,.75,.4)" : "cubic-bezier(.34,1.3,.4,1)", fill: "forwards" });
+      anim.onfinish = () => { restore(); done?.(); };
+      window.setTimeout(() => { restore(); done?.(); }, reverse ? 520 : 660);
+    } catch { restore(); done?.(); }
   };
 
   const toggle = () => {

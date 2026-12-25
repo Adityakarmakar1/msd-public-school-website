@@ -865,3 +865,10 @@ input,textarea,select{background:rgba(255,253,246,.66)!important;border:1px soli
 /* Genie morph from AI button */
 .chat-panel.genie{animation:none;transform-origin:calc(100% - 34px) calc(100% - 10px);will-change:transform,border-radius}
 @media(prefers-reduced-motion:reduce){.chat-panel.genie{animation:chat-pop .3s both}}
+
+/* Chat smoothness: cheaper glass on big panel */
+.chat-panel{
+  -webkit-backdrop-filter:blur(7px) saturate(1.6);
+  backdrop-filter:blur(7px) saturate(1.6);
+  transform:translateZ(0)}
+.chat-chips button{will-change:transform}
