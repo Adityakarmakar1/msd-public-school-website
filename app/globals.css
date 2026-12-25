@@ -831,3 +831,8 @@ input,textarea,select{background:rgba(255,253,246,.66)!important;border:1px soli
   .chat-panel{right:12px;bottom:96px}
 }
 @media(prefers-reduced-motion:reduce){.chat-panel,.chat-msg,.chat-chips button{animation:none}}
+
+/* QA fixes: no hero gold edge, chat clears dock */
+.gold-edge{display:none}
+.chat-panel{bottom:224px;max-height:min(600px,calc(100dvh - 250px))}
+@media(max-width:767px){.chat-panel{bottom:200px;max-height:min(560px,calc(100dvh - 224px))}}

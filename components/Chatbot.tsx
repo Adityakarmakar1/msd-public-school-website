@@ -119,11 +119,11 @@ export default function Chatbot() {
             ))}
             {typing && <div className="chat-msg bot typing"><span /><span /><span /></div>}
           </div>
-          <div className="chat-chips" aria-label="Suggested questions">
+          {msgs.length <= 1 && (<div className="chat-chips" aria-label="Suggested questions">
             {QUICK.map((q, i) => (
               <button key={q} type="button" style={{ animationDelay: `${i * 0.35}s` }} onClick={() => ask(q)}>{q}</button>
             ))}
-          </div>
+          </div>)}
           <form className="chat-input" onSubmit={(e) => { e.preventDefault(); ask(input); }}>
             <input value={input} onChange={(e) => setInput(e.target.value)} placeholder="Ask about the school…" aria-label="Ask about the school" />
             <button type="submit" aria-label="Send">↑</button>
