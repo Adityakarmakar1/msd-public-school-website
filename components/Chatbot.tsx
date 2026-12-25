@@ -96,14 +96,24 @@ export default function Chatbot() {
       { transform: `translate(${dx * .1}px,${dy * .06}px) scale(1.035,.975) skewX(1.5deg)`, borderRadius: "36px", opacity: 1, offset: .74 },
       { transform: "translate(0,0) scale(1) skewX(0deg)", borderRadius: "34px", opacity: 1 },
     ];
-    const anim = panel.animate(reverse ? [...frames].reverse() : frames,
-      { duration: reverse ? 460 : 680, easing: reverse ? "cubic-bezier(.5,0,.75,.4)" : "cubic-bezier(.34,1.3,.4,1)", fill: "forwards" });
-    anim.onfinish = () => done?.();
+    const use = reverse
+      ? [...frames].reverse().map((f, i, a) => ({ ...f, offset: i / (a.length - 1) }))
+      : frames;
+    try {
+      const anim = panel.animate(use,
+        { duration: reverse ? 460 : 680, easing: reverse ? "cubic-bezier(.5,0,.75,.4)" : "cubic-bezier(.34,1.3,.4,1)", fill: "forwards" });
+      anim.onfinish = () => done?.();
+      window.setTimeout(() => done?.(), reverse ? 560 : 780);
+    } catch { done?.(); }
   };
 
   const toggle = () => {
     if (!open) { setOpen(true); requestAnimationFrame(() => genie(false)); }
-    else if (!closing) { setClosing(true); genie(true, () => { setOpen(false); setClosing(false); }); }
+    else if (!closing) {
+      setClosing(true);
+      let finished = false;
+      genie(true, () => { if (!finished) { finished = true; setOpen(false); setClosing(false); } });
+    }
   };
 
   useEffect(() => {
