@@ -910,3 +910,13 @@ body.chat-animating .marquee-track,body.chat-animating .companion,body.chat-anim
 /* Top bar always stays */
 .site-header{transform:none!important}
 .site-header.header-hidden{transform:none!important}
+
+/* Chat panel consistent height, internal scroll, no shrink */
+.chat-panel{height:min(620px,calc(100dvh - 336px));min-height:360px;max-height:none}
+.chat-head,.chat-chips,.chat-input{flex:none}
+.chat-body{flex:1 1 auto;min-height:0;overflow-y:auto}
+.chat-chips{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.chat-chips button{text-align:left;padding:9px 12px;font-size:12.5px;line-height:1.25}
+.chat-chips.compact{display:flex}
+@media(max-width:767px){.chat-panel{height:min(580px,calc(100dvh - 308px));min-height:340px}}
+@media(max-height:640px){.chat-panel{bottom:16px;height:calc(100dvh - 116px);min-height:0}}
