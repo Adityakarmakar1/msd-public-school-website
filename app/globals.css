@@ -715,3 +715,15 @@ input,textarea,select{background:rgba(255,253,246,.66)!important;border:1px soli
   -webkit-backdrop-filter:url("#liquid-glass") blur(4px) saturate(1.55) brightness(1.05);
   backdrop-filter:url("#liquid-glass") blur(4px) saturate(1.55) brightness(1.05)}
 .opening-copy{background:linear-gradient(140deg,rgba(255,255,255,.14),rgba(8,27,42,.26) 48%,rgba(255,255,255,.05))}
+
+/* Mobile menu footer fix: solid glass dock, no overlap bleed */
+.mobile-menu.v2{padding-bottom:132px}
+.mm-foot{left:12px;right:12px;bottom:12px;border-radius:28px;padding:12px;
+  background:linear-gradient(145deg,rgba(255,253,246,.88),rgba(246,241,229,.78));
+  border:1px solid rgba(255,255,255,.85);
+  -webkit-backdrop-filter:url("#liquid-glass") blur(10px) saturate(1.6);
+  backdrop-filter:url("#liquid-glass") blur(10px) saturate(1.6);
+  box-shadow:inset 0 1px 1px rgba(255,255,255,.98),0 22px 48px rgba(8,27,42,.28)}
+.mm-cta,.mm-call{padding:15px 10px;font-size:15.5px;line-height:1.15;display:flex;align-items:center;justify-content:center;min-height:54px}
+.mm-cta{color:var(--navy);flex:1.05}
+.mm-call{flex:1.25;white-space:nowrap;font-size:14.5px}
