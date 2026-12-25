@@ -84,10 +84,32 @@ export default function Chatbot() {
     bodyRef.current?.scrollTo({ top: bodyRef.current.scrollHeight, behavior: "smooth" });
   }, [msgs, typing, open]);
 
-  const askFromChip = (q: string, i: number) => {
+  const askFromChip = (q: string, i: number, ev: React.MouseEvent<HTMLButtonElement>) => {
     if (flying !== null) return;
     setFlying(i);
-    window.setTimeout(() => { ask(q); setCompact(true); setFlying(null); }, 520);
+    const btn = ev.currentTarget;
+    const from = btn.getBoundingClientRect();
+    const body = bodyRef.current?.getBoundingClientRect();
+    const clone = btn.cloneNode(true) as HTMLElement;
+    clone.className = "chip-clone";
+    Object.assign(clone.style, {
+      left: `${from.left}px`, top: `${from.top}px`, width: `${from.width}px`, height: `${from.height}px`,
+    });
+    document.body.appendChild(clone);
+    const targetW = Math.min(from.width + 26, 300);
+    const targetX = body ? body.right - targetW - 16 : from.left + 60;
+    const targetY = body ? body.bottom - 58 : from.top - 160;
+    const dx = targetX - from.left;
+    const dy = targetY - from.top;
+    const anim = clone.animate([
+      { transform: "translate(0,0) scale(1)", background: "linear-gradient(145deg,rgba(255,255,255,.9),rgba(247,223,167,.75))", color: "#102A42", borderRadius: "999px", width: `${from.width}px`, opacity: 1 },
+      { transform: `translate(${dx * 0.55}px,${dy - 64}px) scale(1.07) rotate(-2deg)`, background: "linear-gradient(145deg,#8a6a2a,#3d4a63)", color: "#FFF6DE", borderRadius: "26px 26px 10px 26px", width: `${(from.width + targetW) / 2}px`, opacity: 1, offset: 0.55 },
+      { transform: `translate(${dx}px,${dy}px) scale(1) rotate(0deg)`, background: "linear-gradient(145deg,#16324f,#0B1F33)", color: "#FFF6DE", borderRadius: "22px 22px 8px 22px", width: `${targetW}px`, opacity: 1 },
+    ], { duration: 640, easing: "cubic-bezier(.34,1.25,.4,1)", fill: "forwards" });
+    anim.onfinish = () => {
+      ask(q); setCompact(true); setFlying(null);
+      clone.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 180, fill: "forwards" }).onfinish = () => clone.remove();
+    };
   };
 
   const ask = (raw: string) => {
@@ -129,7 +151,7 @@ export default function Chatbot() {
           </div>
           <div className={`chat-chips${compact ? " compact" : ""}${flying !== null ? " vanishing" : ""}`} aria-label="Suggested questions">
             {QUICK.map((q, i) => (
-              <button key={q} type="button" className={flying === i ? "flying" : ""} style={{ animationDelay: `${i * 0.35}s`, transitionDelay: flying !== null && flying !== i ? `${i * 45}ms` : "0ms" }} onClick={() => askFromChip(q, i)}>{q}</button>
+              <button key={q} type="button" className={flying === i ? "flying" : ""} style={{ animationDelay: `${i * 0.35}s`, transitionDelay: flying !== null && flying !== i ? `${i * 45}ms` : "0ms" }} onClick={(e) => askFromChip(q, i, e)}>{q}</button>
             ))}
           </div>
           <form className="chat-input" onSubmit={(e) => { e.preventDefault(); ask(input); }}>
