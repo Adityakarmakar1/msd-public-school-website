@@ -470,7 +470,7 @@ export function ScrollThread() {
       svg.setAttribute("viewBox", `0 0 ${w} ${h}`);
       svg.style.height = `${h}px`;
       const mobile = w < 768;
-      const fracs = [0.62, 0.12, 0.5, 0.68, 0.14, 0.5, 0.66, 0.14];
+      const fracs = [0.93, 0.07, 0.93, 0.07, 0.93, 0.07, 0.93, 0.07];
       const step = 1150;
       const pts: [number, number][] = [];
       for (let i = 0, y = 0; y < h + step; i++, y += step) {
