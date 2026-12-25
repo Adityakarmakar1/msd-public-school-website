@@ -887,3 +887,22 @@ input,textarea,select{background:rgba(255,253,246,.66)!important;border:1px soli
 .chat-panel > *{transition:opacity .18s ease}
 body.chat-animating .marquee-track,body.chat-animating .companion,body.chat-animating .chat-chips button{animation-play-state:paused!important}
 .chat-panel{backface-visibility:hidden}
+
+/* Glassier panel (static translucency, zero backdrop cost) + staggered pop-in */
+.chat-panel{background:
+  radial-gradient(120% 60% at 15% 0%,rgba(255,255,255,.75),transparent 55%),
+  radial-gradient(90% 50% at 100% 100%,rgba(243,196,92,.28),transparent 60%),
+  linear-gradient(155deg,rgba(255,253,246,.9),rgba(246,241,229,.84) 55%,rgba(196,214,228,.8))}
+@keyframes el-pop{0%{opacity:0;transform:translateY(22px) scale(.92)}60%{opacity:1;transform:translateY(-4px) scale(1.02)}100%{opacity:1;transform:none}}
+.chat-panel.settled .chat-head{animation:el-pop .38s cubic-bezier(.34,1.5,.4,1) both}
+.chat-panel.settled .chat-body{animation:el-pop .38s cubic-bezier(.34,1.5,.4,1) .07s both}
+.chat-panel.settled .chat-chips{animation:el-pop .38s cubic-bezier(.34,1.5,.4,1) .14s both}
+.chat-panel.settled .chat-input{animation:el-pop .38s cubic-bezier(.34,1.5,.4,1) .21s both}
+.chat-panel.settled .chat-chips button{animation:el-pop .34s cubic-bezier(.34,1.6,.4,1) both}
+.chat-panel.settled .chat-chips button:nth-child(1){animation-delay:.16s}
+.chat-panel.settled .chat-chips button:nth-child(2){animation-delay:.21s}
+.chat-panel.settled .chat-chips button:nth-child(3){animation-delay:.26s}
+.chat-panel.settled .chat-chips button:nth-child(4){animation-delay:.31s}
+.chat-panel.settled .chat-chips button:nth-child(5){animation-delay:.36s}
+.chat-panel.settled .chat-chips button:nth-child(6){animation-delay:.41s}
+@media(prefers-reduced-motion:reduce){.chat-panel.settled *{animation:none!important}}

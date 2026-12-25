@@ -83,6 +83,7 @@ export default function Chatbot() {
   const btnRef = useRef<HTMLButtonElement>(null);
   const panelRef = useRef<HTMLElement>(null);
   const [closing, setClosing] = useState(false);
+  const [settled, setSettled] = useState(false);
 
   const genie = (reverse: boolean, done?: () => void) => {
     const panel = panelRef.current; const btn = btnRef.current;
@@ -113,7 +114,7 @@ export default function Chatbot() {
   };
 
   const toggle = () => {
-    if (!open) { setOpen(true); requestAnimationFrame(() => genie(false)); }
+    if (!open) { setSettled(false); setOpen(true); requestAnimationFrame(() => genie(false, () => setSettled(true))); }
     else if (!closing) {
       setClosing(true);
       let finished = false;
@@ -176,7 +177,7 @@ export default function Chatbot() {
         <a href="/gallery/" aria-label="Gallery">▦</a>
       </nav>
       {open && (
-        <section ref={panelRef} className="chat-panel genie" role="dialog" aria-label="M.S.D. Public School assistant">
+        <section ref={panelRef} className={`chat-panel genie${settled ? " settled" : ""}`} role="dialog" aria-label="M.S.D. Public School assistant">
           <header className="chat-head">
             <img src="/logo.svg" alt="" width={38} height={38} />
             <div>
