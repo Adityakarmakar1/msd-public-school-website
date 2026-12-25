@@ -91,17 +91,19 @@ export default function Chatbot() {
     const dx = (b.left + b.width / 2) - (p.right - 34);
     const dy = (b.top + b.height / 2) - (p.bottom - 10);
     const frames: Keyframe[] = [
-      { transform: `translate(${dx}px,${dy}px) scale(.07,.045) skewX(10deg)`, borderRadius: "999px", opacity: .55 },
-      { transform: `translate(${dx * .42}px,${dy * .34}px) scale(.58,1.05) skewX(-5deg)`, borderRadius: "64px 64px 28px 64px", opacity: 1, offset: .48 },
-      { transform: `translate(${dx * .1}px,${dy * .06}px) scale(1.035,.975) skewX(1.5deg)`, borderRadius: "36px", opacity: 1, offset: .74 },
-      { transform: "translate(0,0) scale(1) skewX(0deg)", borderRadius: "34px", opacity: 1 },
+      { transform: `translate3d(${dx}px,${dy}px,0) scale(.07,.045)`, opacity: .6 },
+      { transform: `translate3d(${dx * .42}px,${dy * .34}px,0) scale(.58,1.05)`, opacity: 1, offset: .48 },
+      { transform: `translate3d(${dx * .1}px,${dy * .06}px,0) scale(1.035,.975)`, opacity: 1, offset: .74 },
+      { transform: "translate3d(0,0,0) scale(1)", opacity: 1 },
     ];
     const use = reverse
       ? [...frames].reverse().map((f, i, a) => ({ ...f, offset: i / (a.length - 1) }))
       : frames;
+    document.body.classList.add("chat-animating");
+    panel.classList.add("morphing");
     panel.style.backdropFilter = "none";
     (panel.style as CSSStyleDeclaration & { webkitBackdropFilter?: string }).webkitBackdropFilter = "none";
-    const restore = () => { panel.style.backdropFilter = ""; (panel.style as CSSStyleDeclaration & { webkitBackdropFilter?: string }).webkitBackdropFilter = ""; };
+    const restore = () => { document.body.classList.remove("chat-animating"); panel.classList.remove("morphing"); panel.style.backdropFilter = ""; (panel.style as CSSStyleDeclaration & { webkitBackdropFilter?: string }).webkitBackdropFilter = ""; };
     try {
       const anim = panel.animate(use,
         { duration: reverse ? 300 : 390, easing: reverse ? "cubic-bezier(.5,0,.75,.4)" : "cubic-bezier(.34,1.3,.4,1)", fill: "forwards" });

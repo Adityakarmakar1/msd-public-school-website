@@ -881,3 +881,9 @@ input,textarea,select{background:rgba(255,253,246,.66)!important;border:1px soli
   .chat-chips button{animation:none;-webkit-backdrop-filter:none;backdrop-filter:none}
   .side-dock{-webkit-backdrop-filter:blur(6px) saturate(1.5);backdrop-filter:blur(6px) saturate(1.5)}
 }
+
+/* 60fps morph: transform/opacity only, background paused, content fades in */
+.chat-panel.morphing > *{opacity:0}
+.chat-panel > *{transition:opacity .18s ease}
+body.chat-animating .marquee-track,body.chat-animating .companion,body.chat-animating .chat-chips button{animation-play-state:paused!important}
+.chat-panel{backface-visibility:hidden}
