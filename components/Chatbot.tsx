@@ -76,11 +76,19 @@ export default function Chatbot() {
   ]);
   const [input, setInput] = useState("");
   const [typing, setTyping] = useState(false);
+  const [compact, setCompact] = useState(false);
+  const [flying, setFlying] = useState<number | null>(null);
   const bodyRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     bodyRef.current?.scrollTo({ top: bodyRef.current.scrollHeight, behavior: "smooth" });
   }, [msgs, typing, open]);
+
+  const askFromChip = (q: string, i: number) => {
+    if (flying !== null) return;
+    setFlying(i);
+    window.setTimeout(() => { ask(q); setCompact(true); setFlying(null); }, 520);
+  };
 
   const ask = (raw: string) => {
     const q = raw.trim();
@@ -119,11 +127,11 @@ export default function Chatbot() {
             ))}
             {typing && <div className="chat-msg bot typing"><span /><span /><span /></div>}
           </div>
-          {msgs.length <= 1 && (<div className="chat-chips" aria-label="Suggested questions">
+          <div className={`chat-chips${compact ? " compact" : ""}${flying !== null ? " vanishing" : ""}`} aria-label="Suggested questions">
             {QUICK.map((q, i) => (
-              <button key={q} type="button" style={{ animationDelay: `${i * 0.35}s` }} onClick={() => ask(q)}>{q}</button>
+              <button key={q} type="button" className={flying === i ? "flying" : ""} style={{ animationDelay: `${i * 0.35}s`, transitionDelay: flying !== null && flying !== i ? `${i * 45}ms` : "0ms" }} onClick={() => askFromChip(q, i)}>{q}</button>
             ))}
-          </div>)}
+          </div>
           <form className="chat-input" onSubmit={(e) => { e.preventDefault(); ask(input); }}>
             <input value={input} onChange={(e) => setInput(e.target.value)} placeholder="Ask about the school…" aria-label="Ask about the school" />
             <button type="submit" aria-label="Send">↑</button>
