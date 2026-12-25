@@ -861,3 +861,7 @@ input,textarea,select{background:rgba(255,253,246,.66)!important;border:1px soli
 .chat-body{scrollbar-width:none}
 .chat-body::-webkit-scrollbar{display:none}
 .chat-chips.compact{-webkit-mask-image:linear-gradient(90deg,#000 88%,transparent);mask-image:linear-gradient(90deg,#000 88%,transparent)}
+
+/* Genie morph from AI button */
+.chat-panel.genie{animation:none;transform-origin:calc(100% - 34px) calc(100% - 10px);will-change:transform,border-radius}
+@media(prefers-reduced-motion:reduce){.chat-panel.genie{animation:chat-pop .3s both}}

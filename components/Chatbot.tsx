@@ -80,6 +80,31 @@ export default function Chatbot() {
   const [flying, setFlying] = useState<number | null>(null);
   const [asked, setAsked] = useState<string[]>([]);
   const bodyRef = useRef<HTMLDivElement>(null);
+  const btnRef = useRef<HTMLButtonElement>(null);
+  const panelRef = useRef<HTMLElement>(null);
+  const [closing, setClosing] = useState(false);
+
+  const genie = (reverse: boolean, done?: () => void) => {
+    const panel = panelRef.current; const btn = btnRef.current;
+    if (!panel || !btn) { done?.(); return; }
+    const p = panel.getBoundingClientRect(); const b = btn.getBoundingClientRect();
+    const dx = (b.left + b.width / 2) - (p.right - 34);
+    const dy = (b.top + b.height / 2) - (p.bottom - 10);
+    const frames: Keyframe[] = [
+      { transform: `translate(${dx}px,${dy}px) scale(.07,.045) skewX(10deg)`, borderRadius: "999px", opacity: .55 },
+      { transform: `translate(${dx * .42}px,${dy * .34}px) scale(.58,1.05) skewX(-5deg)`, borderRadius: "64px 64px 28px 64px", opacity: 1, offset: .48 },
+      { transform: `translate(${dx * .1}px,${dy * .06}px) scale(1.035,.975) skewX(1.5deg)`, borderRadius: "36px", opacity: 1, offset: .74 },
+      { transform: "translate(0,0) scale(1) skewX(0deg)", borderRadius: "34px", opacity: 1 },
+    ];
+    const anim = panel.animate(reverse ? [...frames].reverse() : frames,
+      { duration: reverse ? 460 : 680, easing: reverse ? "cubic-bezier(.5,0,.75,.4)" : "cubic-bezier(.34,1.3,.4,1)", fill: "forwards" });
+    anim.onfinish = () => done?.();
+  };
+
+  const toggle = () => {
+    if (!open) { setOpen(true); requestAnimationFrame(() => genie(false)); }
+    else if (!closing) { setClosing(true); genie(true, () => { setOpen(false); setClosing(false); }); }
+  };
 
   useEffect(() => {
     bodyRef.current?.scrollTo({ top: bodyRef.current.scrollHeight, behavior: "smooth" });
@@ -129,21 +154,21 @@ export default function Chatbot() {
   return (
     <>
       <nav className="side-dock" aria-label="Quick actions">
-        <button type="button" className="dock-ai" aria-label="Ask the school assistant" aria-expanded={open} onClick={() => setOpen((o) => !o)}>
+        <button ref={btnRef} type="button" className="dock-ai" aria-label="Ask the school assistant" aria-expanded={open} onClick={toggle}>
           {open ? "✕" : "✦"}
         </button>
         <a className="dock-gold" href="/admission/" aria-label="Admission">→</a>
         <a href="/gallery/" aria-label="Gallery">▦</a>
       </nav>
       {open && (
-        <section className="chat-panel" role="dialog" aria-label="M.S.D. Public School assistant">
+        <section ref={panelRef} className="chat-panel genie" role="dialog" aria-label="M.S.D. Public School assistant">
           <header className="chat-head">
             <img src="/logo.svg" alt="" width={38} height={38} />
             <div>
               <strong>School Assistant</strong>
               <span>M.S.D. Public School · Sidki</span>
             </div>
-            <button type="button" aria-label="Close chat" onClick={() => setOpen(false)}>✕</button>
+            <button type="button" aria-label="Close chat" onClick={toggle}>✕</button>
           </header>
           <div className="chat-body" ref={bodyRef}>
             {msgs.map((m, i) => (
