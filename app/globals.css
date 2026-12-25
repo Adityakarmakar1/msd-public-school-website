@@ -920,3 +920,8 @@ body.chat-animating .marquee-track,body.chat-animating .companion,body.chat-anim
 .chat-chips.compact{display:flex}
 @media(max-width:767px){.chat-panel{height:min(580px,calc(100dvh - 308px));min-height:340px}}
 @media(max-height:640px){.chat-panel{bottom:16px;height:calc(100dvh - 116px);min-height:0}}
+
+/* Chat: taller panel, greeting never clipped */
+.chat-panel{bottom:204px;height:min(640px,calc(100dvh - 300px))}
+.chat-body{padding-top:18px}
+@media(max-width:767px){.chat-panel{bottom:188px;height:min(600px,calc(100dvh - 276px))}}

@@ -123,8 +123,9 @@ export default function Chatbot() {
   };
 
   useEffect(() => {
+    if (msgs.length <= 1 && !typing) return;
     bodyRef.current?.scrollTo({ top: bodyRef.current.scrollHeight, behavior: "smooth" });
-  }, [msgs, typing, open]);
+  }, [msgs, typing]);
 
   const askFromChip = (q: string, i: number, ev: React.MouseEvent<HTMLButtonElement>) => {
     if (flying !== null) return;
