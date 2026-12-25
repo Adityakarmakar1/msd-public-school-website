@@ -104,9 +104,9 @@ export default function Chatbot() {
     const restore = () => { panel.style.backdropFilter = ""; (panel.style as CSSStyleDeclaration & { webkitBackdropFilter?: string }).webkitBackdropFilter = ""; };
     try {
       const anim = panel.animate(use,
-        { duration: reverse ? 420 : 560, easing: reverse ? "cubic-bezier(.5,0,.75,.4)" : "cubic-bezier(.34,1.3,.4,1)", fill: "forwards" });
+        { duration: reverse ? 300 : 390, easing: reverse ? "cubic-bezier(.5,0,.75,.4)" : "cubic-bezier(.34,1.3,.4,1)", fill: "forwards" });
       anim.onfinish = () => { restore(); done?.(); };
-      window.setTimeout(() => { restore(); done?.(); }, reverse ? 520 : 660);
+      window.setTimeout(() => { restore(); done?.(); }, reverse ? 380 : 470);
     } catch { restore(); done?.(); }
   };
 
