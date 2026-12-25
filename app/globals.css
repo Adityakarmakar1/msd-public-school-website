@@ -742,3 +742,7 @@ input,textarea,select{background:rgba(255,253,246,.66)!important;border:1px soli
   .mm-photos{display:none}
   .mm-motto{margin:8px 0 12px}
 }
+
+/* Dock in flow — can never overlap a row */
+.mm-foot{position:relative;left:auto;right:auto;bottom:auto;margin-top:16px}
+.mobile-menu.v2{padding-bottom:28px}
