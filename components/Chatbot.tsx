@@ -78,6 +78,7 @@ export default function Chatbot() {
   const [typing, setTyping] = useState(false);
   const [compact, setCompact] = useState(false);
   const [flying, setFlying] = useState<number | null>(null);
+  const [asked, setAsked] = useState<string[]>([]);
   const bodyRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -116,6 +117,7 @@ export default function Chatbot() {
     const q = raw.trim();
     if (!q) return;
     setMsgs((m) => [...m, { from: "user", text: q }]);
+    setAsked((a) => [...a, q]);
     setInput("");
     setTyping(true);
     window.setTimeout(() => {
@@ -150,7 +152,7 @@ export default function Chatbot() {
             {typing && <div className="chat-msg bot typing"><span /><span /><span /></div>}
           </div>
           <div className={`chat-chips${compact ? " compact" : ""}${flying !== null ? " vanishing" : ""}`} aria-label="Suggested questions">
-            {QUICK.map((q, i) => (
+            {QUICK.filter((q) => !compact || !asked.includes(q)).map((q, i) => (
               <button key={q} type="button" className={flying === i ? "flying" : ""} style={{ animationDelay: `${i * 0.35}s`, transitionDelay: flying !== null && flying !== i ? `${i * 45}ms` : "0ms" }} onClick={(e) => askFromChip(q, i, e)}>{q}</button>
             ))}
           </div>

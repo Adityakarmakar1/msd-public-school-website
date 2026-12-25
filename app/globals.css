@@ -854,3 +854,10 @@ input,textarea,select{background:rgba(255,253,246,.66)!important;border:1px soli
   padding:9px 14px;font-size:13px;font-weight:600;text-align:left;pointer-events:none;
   box-shadow:0 22px 44px rgba(8,27,42,.38);will-change:transform,width,background}
 .chat-chips.vanishing button.flying{opacity:0;transform:scale(.85)}
+
+/* Chat QA polish */
+.chat-panel{z-index:90;background:linear-gradient(155deg,rgba(255,253,246,.9),rgba(246,241,229,.8) 55%,rgba(185,203,216,.62))}
+.dot-rail{z-index:40}
+.chat-body{scrollbar-width:none}
+.chat-body::-webkit-scrollbar{display:none}
+.chat-chips.compact{-webkit-mask-image:linear-gradient(90deg,#000 88%,transparent);mask-image:linear-gradient(90deg,#000 88%,transparent)}
