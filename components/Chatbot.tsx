@@ -1,0 +1,135 @@
+"use client";
+import { useEffect, useRef, useState } from "react";
+
+type Msg = { from: "bot" | "user"; text: string };
+
+const QUICK = [
+  "How do I take admission?",
+  "What are the school timings?",
+  "Where is the school located?",
+  "What documents are needed?",
+  "Is transport available?",
+  "Contact number?",
+];
+
+type Lang = "en" | "hi" | "bn";
+function detectLang(q: string): Lang {
+  if (/[\u0980-\u09FF]/.test(q)) return "bn";
+  if (/[\u0900-\u097F]/.test(q)) return "hi";
+  if (/\b(kya|kaise|kahan|kab|hai|hain|chahiye|batao|school mein|admission kaise)\b/i.test(q)) return "hi";
+  if (/\b(ki|kothay|kobe|ache|chai|bolo|school e|bhorti)\b/i.test(q)) return "bn";
+  return "en";
+}
+
+const REFUSAL: Record<Lang, string> = {
+  en: "I can only help with questions about M.S.D. Public School — admission, timings, transport, facilities, documents and contact. Please ask something about the school. 🙏",
+  hi: "Main sirf M.S.D. Public School se jude sawalon mein madad kar sakta hoon — admission, timings, transport, facilities, documents aur contact. Kripya school ke baare mein kuch poochhiye. 🙏",
+  bn: "Ami shudhu M.S.D. Public School somporke proshne sahajyo korte pari — bhorti, somoy, transport, subidha, documents ebong jogajog. Dayakore school somporke kichu jigges korun. 🙏",
+};
+
+const RULES: { keys: RegExp; answer: string }[] = [
+  { keys: /admission|bhorti|ভর্তি|प्रवेश|दाखिला|enrol|register|registration/i,
+    answer: "Admission: registration opens in December for the session starting in April. There is a test and interview, and admission is on merit (no test for Nursery). You can start from the Admission page on this website, or call +91-8439359002." },
+  { keys: /document|certificate|कागज़|কাগজ|papers|birth/i,
+    answer: "Documents usually needed: birth certificate, previous school report card, transfer certificate (for higher classes), Aadhaar copies of student and parents, and passport-size photographs. Please confirm the exact list with the school office at +91-8439359002." },
+  { keys: /timing|time|hours|समय|সময়|somoy|kab khulta|when.*open|schedule/i,
+    answer: "School timings: Classes I–VIII run 7:20 AM–1:20 PM in summer and 7:50 AM–1:50 PM in winter. Office hours are Monday–Friday 9:00 AM–3:00 PM, Saturday 9:00 AM–12:00 PM." },
+  { keys: /where|location|address|kahan|kothay|पता|ঠিকানা|reach|direction/i,
+    answer: "M.S.D. Public School is on Muzaffarnagar–Saharanpur Road, Sidki, Saharanpur, Uttar Pradesh. You can also open the Contact page on this website for details." },
+  { keys: /transport|bus|बस|বাস|vehicle|route/i,
+    answer: "Yes, the school runs its own buses with GPRS tracking for student safety. For routes and stops near your home, please call +91-8439359002." },
+  { keys: /phone|contact|number|call|फोन|যোগাযোগ|jogajog|email|mail/i,
+    answer: "You can reach the school at +91-8439359002. Office hours: Monday–Friday 9:00 AM–3:00 PM, Saturday 9:00 AM–12:00 PM." },
+  { keys: /fee|fees|फीस|বেতন|beton|cost|charge/i,
+    answer: "The fee structure is published in the Mandatory Public Disclosure section of this website. For the current session's exact fees, please call the school office at +91-8439359002." },
+  { keys: /principal|प्रधानाचार्य|অধ্যক্ষ|head/i,
+    answer: "The Principal of M.S.D. Public School is Minakshi Dhiman (MA, B.Ed). The Vice Principal is Shubham Tyagi (B.Com)." },
+  { keys: /cbse|affiliation|board|मान्यता|স্বীকৃতি/i,
+    answer: "The school is affiliated to CBSE. Affiliation number 2134233, school code 80187. Full details are in the Mandatory Public Disclosure section." },
+  { keys: /lab|science|computer|library|पुस्तकालय|লাইব্রেরি|facility|facilities|infrastructure|campus/i,
+    answer: "Campus facilities include separate Physics, Chemistry and Biology labs, a Wi-Fi computer lab, a well-stocked library and reading room, and spacious classrooms for 45 students. See the Campus section on the homepage." },
+  { keys: /class|classes|nursery|age|umar|বয়স|कक्षा|which standard/i,
+    answer: "The school runs classes from the early years through senior secondary under CBSE. For admission age criteria for a specific class, please call +91-8439359002." },
+  { keys: /rule|rules|uniform|discipline|नियम|নিয়ম/i,
+    answer: "School rules and the request to parents are listed on the School Rules page of this website." },
+  { keys: /gallery|photo|तस्वीर|ছবি|chobi/i,
+    answer: "You can see school life photos in the Gallery section of this website." },
+  { keys: /result|board result|परिणाम|ফলাফল/i,
+    answer: "Board results are part of the Mandatory Public Disclosure on this website. For the latest information, please contact the school office at +91-8439359002." },
+  { keys: /motto|vision|mission|aim/i,
+    answer: "The school motto is “Enter to Learn, Depart to Serve”. Vision, mission and aims are on the About page." },
+  { keys: /teacher|staff|शिक्षक|শিক্ষক|faculty/i,
+    answer: "The school has a committed, well-qualified staff of around 51 teachers. The full staff list is in the Mandatory Public Disclosure section." },
+  { keys: /school|msd|m\.s\.d|विद्यालय|স্কুল|স্কুলে/i,
+    answer: "M.S.D. Public School, Sidki (Saharanpur) is a CBSE-affiliated school — “Enter to Learn, Depart to Serve”. Ask me about admission, timings, transport, facilities, documents or contact." },
+];
+
+function answerFor(q: string): string {
+  for (const r of RULES) if (r.keys.test(q)) return r.answer;
+  return REFUSAL[detectLang(q)];
+}
+
+export default function Chatbot() {
+  const [open, setOpen] = useState(false);
+  const [msgs, setMsgs] = useState<Msg[]>([
+    { from: "bot", text: "Namaste! 🙏 I'm the M.S.D. Public School assistant. Ask me anything about the school — in English, Hindi, Bengali or any language you like." },
+  ]);
+  const [input, setInput] = useState("");
+  const [typing, setTyping] = useState(false);
+  const bodyRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    bodyRef.current?.scrollTo({ top: bodyRef.current.scrollHeight, behavior: "smooth" });
+  }, [msgs, typing, open]);
+
+  const ask = (raw: string) => {
+    const q = raw.trim();
+    if (!q) return;
+    setMsgs((m) => [...m, { from: "user", text: q }]);
+    setInput("");
+    setTyping(true);
+    window.setTimeout(() => {
+      setMsgs((m) => [...m, { from: "bot", text: answerFor(q) }]);
+      setTyping(false);
+    }, 650);
+  };
+
+  return (
+    <>
+      <nav className="side-dock" aria-label="Quick actions">
+        <button type="button" className="dock-ai" aria-label="Ask the school assistant" aria-expanded={open} onClick={() => setOpen((o) => !o)}>
+          {open ? "✕" : "✦"}
+        </button>
+        <a className="dock-gold" href="/admission/" aria-label="Admission">→</a>
+        <a href="/gallery/" aria-label="Gallery">▦</a>
+      </nav>
+      {open && (
+        <section className="chat-panel" role="dialog" aria-label="M.S.D. Public School assistant">
+          <header className="chat-head">
+            <img src="/logo.svg" alt="" width={38} height={38} />
+            <div>
+              <strong>School Assistant</strong>
+              <span>M.S.D. Public School · Sidki</span>
+            </div>
+            <button type="button" aria-label="Close chat" onClick={() => setOpen(false)}>✕</button>
+          </header>
+          <div className="chat-body" ref={bodyRef}>
+            {msgs.map((m, i) => (
+              <div key={i} className={`chat-msg ${m.from}`}>{m.text}</div>
+            ))}
+            {typing && <div className="chat-msg bot typing"><span /><span /><span /></div>}
+          </div>
+          <div className="chat-chips" aria-label="Suggested questions">
+            {QUICK.map((q, i) => (
+              <button key={q} type="button" style={{ animationDelay: `${i * 0.35}s` }} onClick={() => ask(q)}>{q}</button>
+            ))}
+          </div>
+          <form className="chat-input" onSubmit={(e) => { e.preventDefault(); ask(input); }}>
+            <input value={input} onChange={(e) => setInput(e.target.value)} placeholder="Ask about the school…" aria-label="Ask about the school" />
+            <button type="submit" aria-label="Send">↑</button>
+          </form>
+        </section>
+      )}
+    </>
+  );
+}

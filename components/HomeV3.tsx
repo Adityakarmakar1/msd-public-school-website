@@ -472,8 +472,10 @@ export function ScrollThread() {
       const mobile = w < 768;
       const fracs = [0.93, 0.07, 0.93, 0.07, 0.93, 0.07, 0.93, 0.07];
       const step = 1150;
+      const marquee = main.querySelector<HTMLElement>(".marquee");
+      const startY = marquee ? marquee.offsetTop + marquee.offsetHeight + 30 : 900;
       const pts: [number, number][] = [];
-      for (let i = 0, y = 0; y < h + step; i++, y += step) {
+      for (let i = 0, y = startY; y < h + step; i++, y += step) {
         pts.push([mobile ? 20 : Math.max(40, Math.min(w - 40, w * fracs[i % fracs.length])), Math.min(y, h)]);
       }
       let d = `M ${pts[0][0]} ${pts[0][1]}`;
