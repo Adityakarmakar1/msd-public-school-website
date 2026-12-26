@@ -207,7 +207,6 @@ export const nav: { label: string; href?: string; children?: { label: string; hr
     { label: "Curriculum", href: "/curriculum/" },
     { label: "Exam Schedule", href: "/exam-schedule/" },
     { label: "Staff", href: "/staff/" }] },
-  { label: "Gallery", href: "/gallery/" },
   { label: "Information", children: [
     { label: "Admission", href: "/about-us/admission/" },
     { label: "School Rules", href: "/school-rules/" }] },
@@ -218,5 +217,6 @@ export const nav: { label: string; href?: string; children?: { label: string; hr
     { label: "About the School", href: "/about/" },
     { label: "Principal’s Message", href: "/principal/" },
     { label: "Manager’s Message", href: "/manager/" }] },
+  { label: "Gallery", href: "/gallery/" },
   { label: "Contact", href: "/contact-us/" },
 ];
