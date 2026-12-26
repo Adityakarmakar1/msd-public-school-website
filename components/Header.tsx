@@ -9,6 +9,35 @@ export default function Header({ solid = false }: { solid?: boolean }) {
   const [mobile, setMobile] = useState(false);
   const [mobileGroup, setMobileGroup] = useState<string | null>(null);
   const navRef = useRef<HTMLElement>(null);
+  const headerRef = useRef<HTMLElement>(null);
+  const [idle, setIdle] = useState(false);
+
+  // Fade the navbar out after 1s without movement; any movement brings it back.
+  useEffect(() => {
+    let timer: number | undefined;
+    const hide = () => {
+      const el = headerRef.current;
+      if (!el || window.scrollY <= 24) return; // always visible at the top
+      // Stay while the user is using it.
+      if (el.matches(":hover") || el.querySelector(":focus-visible, .nav-item.open")) {
+        timer = window.setTimeout(hide, 1000);
+        return;
+      }
+      setIdle(true);
+    };
+    const wake = () => {
+      setIdle(false);
+      window.clearTimeout(timer);
+      timer = window.setTimeout(hide, 1000);
+    };
+    const events = ["scroll", "mousemove", "wheel", "touchstart", "touchmove", "pointerdown", "keydown"];
+    events.forEach((e) => window.addEventListener(e, wake, { passive: true }));
+    wake();
+    return () => {
+      window.clearTimeout(timer);
+      events.forEach((e) => window.removeEventListener(e, wake));
+    };
+  }, []);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 24);
@@ -50,7 +79,7 @@ export default function Header({ solid = false }: { solid?: boolean }) {
           </filter>
         </defs>
       </svg>
-      <header className={`site-header${scrolled ? " scrolled" : ""}${solid ? " solid" : ""}`}>
+      <header ref={headerRef} className={`site-header${scrolled ? " scrolled" : ""}${solid ? " solid" : ""}${idle ? " header-idle" : ""}`}>
         <div className="wrap header-inner">
           <Link href="/" className="brand" aria-label="M.S.D. Public School — home">
             {/* eslint-disable-next-line @next/next/no-img-element */}
