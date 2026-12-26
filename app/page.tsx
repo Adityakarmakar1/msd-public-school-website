@@ -265,7 +265,6 @@ export default function Home() {
         { id: "gallery", label: "Gallery" },
         { id: "news", label: "News" },
       ]} />
-      <Companion />
       <GlassFX />
       <PopReveals />
       <Footer />

@@ -26,37 +26,21 @@ export default function PlacesShowcase({ places }: { places: Place[] }) {
     const words = [...wrap.querySelectorAll<HTMLElement>("[data-word]")];
     const metas = [...wrap.querySelectorAll<HTMLElement>("[data-meta]")];
     const counter = wrap.querySelector<HTMLElement>("[data-counter]")!;
-    const canvases = [...wrap.querySelectorAll<HTMLCanvasElement>("[data-canvas]")];
+    const imgsEl = [...wrap.querySelectorAll<HTMLImageElement>("[data-img]")];
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const imgs = places.map((p) => { const im = new Image(); im.src = p.image; return im; });
-    const lastCols = new Array(places.length).fill(-1);
     let raf = 0;
-
-    const draw = (i: number, sharp: number) => {
-      const cv = canvases[i], im = imgs[i];
-      if (!cv || !im.complete || !im.naturalWidth) return;
-      const W = cv.clientWidth, H = cv.clientHeight;
-      if (!W || !H) return;
-      const cols = reduce || sharp >= 1 ? W : Math.max(8, Math.round(9 * Math.pow(90, sharp)));
-      if (cols === lastCols[i] && cv.width === W) return;
-      lastCols[i] = cols;
-      cv.width = W; cv.height = H;
-      const ctx = cv.getContext("2d")!;
-      const rows = Math.max(6, Math.round(cols * H / W));
-      const off = document.createElement("canvas");
-      off.width = cols; off.height = rows;
-      const o = off.getContext("2d")!;
-      const s = Math.max(cols / im.naturalWidth, rows / im.naturalHeight);
-      o.drawImage(im, (cols - im.naturalWidth * s) / 2, (rows - im.naturalHeight * s) / 2, im.naturalWidth * s, im.naturalHeight * s);
-      ctx.imageSmoothingEnabled = false;
-      ctx.drawImage(off, 0, 0, W, H);
-    };
+    let smoothF = -1;
+    let running = false;
 
     const update = () => {
       const rect = wrap.getBoundingClientRect();
       const total = wrap.offsetHeight - window.innerHeight;
       const progress = clamp(-rect.top / Math.max(1, total));
-      const f = progress * places.length;
+      const targetF = progress * places.length;
+      if (smoothF < 0) smoothF = targetF;
+      smoothF += (targetF - smoothF) * 0.14;
+      if (Math.abs(targetF - smoothF) < 0.0004) smoothF = targetF;
+      const f = smoothF;
       const i = Math.min(places.length - 1, Math.floor(f));
       const t = i === places.length - 1 ? Math.min(1, f - i + 0.001) : f - i;
       const next = Math.min(places.length - 1, i + 1);
@@ -70,12 +54,13 @@ export default function PlacesShowcase({ places }: { places: Place[] }) {
         if (k === i) {
           // Locked phase: depixelate (0-.3), zoom forward (.15-.75), word scrolls L->R, meta fades (.45-.7), exit (.85-1)
           const sharp = seg(t, 0, 0.18);
-          draw(k, sharp);
+          imgsEl[k].style.filter = sharp >= 1 ? 'none' : `blur(${(1-sharp)*18}px)`;
           const zoom = 0.88 + 0.17 * ease(seg(t, 0.18, 0.85));
-          const exit = seg(t, 0.86, 1);
+          const exit = seg(t, 0.84, 1);
+          const enter = seg(t, 0, 0.16);
           const tilt = (k % 2 === 0 ? -1 : 1) * (1 - seg(t, 0, 0.4)) + (k % 2 === 0 ? -0.6 : 0.6);
-          card.style.opacity = `${1 - exit}`;
-          card.style.transform = `translate3d(-50%, calc(-50% - ${exit * 9}vh), 0) scale(${zoom * (1 - exit * 0.05)}) rotate(${tilt}deg)`;
+          card.style.opacity = `${clamp(enter*2) * (1 - seg(t,0.94,1))}`;
+          card.style.transform = `translate3d(-50%, calc(-50% + ${(1-enter)*46 - exit*58}vh), 0) scale(${zoom}) rotate(${tilt}deg)`;
           card.style.zIndex = "10";
           card.style.pointerEvents = exit > 0.4 ? "none" : "auto";
           const wx = 26 - 52 * seg(t, 0.15, 0.9);
@@ -85,11 +70,11 @@ export default function PlacesShowcase({ places }: { places: Place[] }) {
           meta.style.opacity = `${mIn * (1 - exit)}`;
           meta.style.transform = `translate3d(0, ${(1 - mIn) * 34 - exit * 20}px, 0)`;
           meta.style.pointerEvents = mIn > 0.6 && exit < 0.4 ? "auto" : "none";
-        } else if (k === next && t > 0.82) {
-          const e = seg(t, 0.82, 1);
-          draw(k, e * 0.25);
+        } else if (k === next && t > 0.8) {
+          const e = seg(t, 0.8, 1);
+          imgsEl[k].style.filter = `blur(${14 - e*8}px)`;
           card.style.opacity = `${e}`;
-          card.style.transform = `translate3d(-50%, calc(-50% + ${(1 - e) * 16}vh), 0) scale(${0.88 + e * 0.04}) rotate(${k % 2 === 0 ? -2.4 : 2.4}deg)`;
+          card.style.transform = `translate3d(-50%, calc(-50% + ${(1 - e) * 58}vh), 0) scale(0.9) rotate(${k % 2 === 0 ? -2.4 : 2.4}deg)`;
           card.style.zIndex = "9";
           card.style.pointerEvents = "none";
           word.style.opacity = "0";
@@ -104,12 +89,12 @@ export default function PlacesShowcase({ places }: { places: Place[] }) {
         }
       });
     };
-    const onScroll = () => { cancelAnimationFrame(raf); raf = requestAnimationFrame(update); };
-    imgs.forEach((im) => { im.onload = () => { lastCols.fill(-1); update(); }; });
-    update();
+    const loop = () => { update(); raf = requestAnimationFrame(loop); };
+    const onScroll = () => { if (!running) { running = true; loop(); } };
+    update(); onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     window.addEventListener("resize", onScroll);
-    return () => { window.removeEventListener("scroll", onScroll); window.removeEventListener("resize", onScroll); cancelAnimationFrame(raf); };
+    return () => { window.removeEventListener("scroll", onScroll); window.removeEventListener("resize", onScroll); cancelAnimationFrame(raf); running = false; };
   }, [places]);
 
   return (
@@ -121,7 +106,8 @@ export default function PlacesShowcase({ places }: { places: Place[] }) {
         ))}
         {places.map((p) => (
           <Link key={p.title} data-card href={p.href} className="places-card" aria-label={p.title}>
-            <canvas data-canvas role="img" aria-label={p.alt} />
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img data-img src={p.image} alt={p.alt} draggable={false} />
           </Link>
         ))}
         {places.map((p) => (

@@ -1029,3 +1029,5 @@ footer{padding-bottom:130px}
 }
 footer{padding-bottom:170px}
 @media(max-width:767px){.places-stage .place-foot{padding-right:72px}}
+.places-stage .places-card img{width:100%;height:100%;object-fit:cover;display:block;will-change:filter,transform}
+.companion{display:none!important}
