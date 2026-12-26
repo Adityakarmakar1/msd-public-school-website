@@ -1027,3 +1027,5 @@ footer{padding-bottom:130px}
   .places-stage .places-counter{left:20px}
   .chat-panel{background:linear-gradient(160deg,rgba(255,253,246,.97),rgba(247,243,233,.95))!important}
 }
+footer{padding-bottom:170px}
+@media(max-width:767px){.places-stage .place-foot{padding-right:72px}}
