@@ -9,7 +9,7 @@ export default function Footer() {
         <div className="footer-grid">
           <div className="footer-brand">
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src="/media/msd/logo.png" alt="M.S.D. Public School crest" width={104} height={92} />
+            <img src="/media/msd/logo-banner-light.webp" alt="M.S.D. Public School, Sidki, Saharanpur" width={900} height={279} />
             <p style={{ maxWidth: "38ch" }}>
               The school aims to instill strong ethics and moral values, and to develop a
               technology-savvy personality in every student.
@@ -35,11 +35,11 @@ export default function Footer() {
             <Link href="/tc/">Transfer Certificate</Link>
             <Link href="/mandatory-public-disclosure/">Mandatory Public Disclosure</Link>
           </nav>
-          <div>
+          <div className="footer-contact">
             <h3>Get in Touch</h3>
             <p style={{ marginTop: 0 }}>{school.address}</p>
             <a href={school.phoneHref}>{school.phoneDisplay}</a>
-            <a href={`mailto:${school.email}`}>{school.email}</a>
+            <a href={`mailto:${school.email}`}>{school.email.split("@")[0]}@<wbr />{school.email.split("@")[1]}</a>
             <Link href="/contact-us/">Contact Us</Link>
             <p style={{ color: "#9fb0c4", fontSize: 14.5 }}>
               CBSE Affiliation No. {school.affiliationNo} · School Code {school.schoolCode}
