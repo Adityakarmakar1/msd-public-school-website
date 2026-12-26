@@ -4,6 +4,7 @@ import type { NextConfig } from "next";
 // redirect to genuinely equivalent approved content; nothing redirects to home
 // except the duplicate demo homepage.
 const redirects: [string, string][] = [
+  ["/admission", "/about-us/admission/"],
   ["/about-us", "/about/"],
   ["/about-us/at-a-glance", "/about/"],
   ["/about-us/vision-and-mission", "/about/"],

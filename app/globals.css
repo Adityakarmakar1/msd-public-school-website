@@ -1003,3 +1003,27 @@ body.chat-animating .marquee-track,body.chat-animating .companion,body.chat-anim
 }
 .places-locked{height:990vh}
 @media(max-width:767px){.places-locked{height:900vh}}
+
+/* Responsive safety pass */
+html,body{overflow-x:clip;max-width:100%}
+img,canvas,video,svg{max-width:100%}
+@media(max-width:1100px) and (min-width:768px){
+  .places-stage .places-card{width:min(720px,68vw)}
+  .places-word{font-size:19vw}
+  .places-stage .places-meta{max-width:60vw}
+}
+@media(max-width:420px){
+  .places-stage .places-card{width:92vw}
+  .places-meta h3{font-size:30px}
+  .places-meta p{font-size:14.5px}
+  .places-cta{padding:13px 20px}
+  h1{overflow-wrap:break-word}
+}
+
+/* Responsive fixes round 2: sticky-safe, dock clearance, chat opacity */
+html,body{overflow-x:visible}
+footer{padding-bottom:130px}
+@media(max-width:767px){
+  .places-stage .places-counter{left:20px}
+  .chat-panel{background:linear-gradient(160deg,rgba(255,253,246,.97),rgba(247,243,233,.95))!important}
+}
