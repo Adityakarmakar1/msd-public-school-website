@@ -9,7 +9,7 @@ export default function Footer() {
         <div className="footer-grid">
           <div className="footer-brand">
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src="/logo.png" alt="M.S.D. Public School crest" width={104} height={92} />
+            <img src="/media/msd/logo.png" alt="M.S.D. Public School crest" width={104} height={92} />
             <p style={{ maxWidth: "38ch" }}>
               The school aims to instill strong ethics and moral values, and to develop a
               technology-savvy personality in every student.
