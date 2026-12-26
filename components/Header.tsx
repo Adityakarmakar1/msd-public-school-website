@@ -54,11 +54,7 @@ export default function Header({ solid = false }: { solid?: boolean }) {
         <div className="wrap header-inner">
           <Link href="/" className="brand" aria-label="M.S.D. Public School — home">
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src="/logo.svg" alt="" width={52} height={46} />
-            <span>
-              <span className="brand-name">{school.name}</span><br />
-              <span className="brand-sub">{school.place}</span>
-            </span>
+            <img className="brand-banner" src="/media/msd/logo-banner.webp" alt="" width={900} height={279} />
           </Link>
           <nav className="main-nav" aria-label="Main navigation" ref={navRef}>
             {nav.map((item) =>
@@ -94,8 +90,7 @@ export default function Header({ solid = false }: { solid?: boolean }) {
           <div className="mm-head">
             <span className="mm-brand">
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src="/logo.svg" alt="" aria-hidden="true" />
-              <span>{school.name}<small>{school.place}</small></span>
+              <img className="brand-banner" src="/media/msd/logo-banner.webp" alt="M.S.D. Public School, Sidki, Saharanpur" width={900} height={279} />
             </span>
             <button type="button" className="mm-close" aria-label="Close menu"
               onClick={() => setMobile(false)}>✕</button>
