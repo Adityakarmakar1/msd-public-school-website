@@ -967,3 +967,4 @@ body.chat-animating .marquee-track,body.chat-animating .companion,body.chat-anim
 }
 body.footer-visible .side-dock,body.footer-visible .companion{display:none!important}
 html,body{overflow-x:hidden;overflow-x:clip}
+.dot-rail{display:none!important}
