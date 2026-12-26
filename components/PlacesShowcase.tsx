@@ -56,7 +56,7 @@ export default function PlacesShowcase({ places }: { places: Place[] }) {
           const sharp = seg(t, 0, 0.18);
           imgsEl[k].style.filter = `blur(${((1-sharp)*7).toFixed(2)}px)`;
           const zoom = 0.88 + 0.17 * ease(seg(t, 0.18, 0.85));
-          const exit = seg(t, 0.84, 1);
+          const exit = seg(t, 0.8, 0.93);
           const enter = seg(t, 0, 0.16);
           const tilt = (k % 2 === 0 ? -1 : 1) * (1 - seg(t, 0, 0.4)) + (k % 2 === 0 ? -0.6 : 0.6);
           card.style.opacity = `${clamp(enter*2) * (1 - seg(t,0.94,1))}`;
@@ -64,16 +64,16 @@ export default function PlacesShowcase({ places }: { places: Place[] }) {
           card.style.zIndex = "10";
           card.style.pointerEvents = exit > 0.4 ? "none" : "auto";
           const wx = 26 - 52 * seg(t, 0.15, 0.9);
-          word.style.opacity = `${clamp(seg(t, 0, 0.12)) * (1 - exit)}`;
+          word.style.opacity = `${clamp(seg(t, 0.06, 0.2)) * (1 - seg(t, 0.8, 0.9))}`;
           word.style.transform = `translate3d(calc(-50% + ${wx}vw), -50%, 0)`;
           const mIn = ease(seg(t, 0.22, 0.48));
-          meta.style.opacity = `${mIn * (1 - exit)}`;
+          meta.style.opacity = `${mIn * (1 - seg(t, 0.8, 0.9))}`;
           meta.style.transform = `translate3d(0, ${(1 - mIn) * 34 - exit * 20}px, 0)`;
           meta.style.pointerEvents = mIn > 0.6 && exit < 0.4 ? "auto" : "none";
-        } else if (k === next && t > 0.8) {
-          const e = seg(t, 0.8, 1);
+        } else if (k === next && t > 0.86) {
+          const e = seg(t, 0.86, 1);
           imgsEl[k].style.filter = `blur(${(14 - e*7).toFixed(2)}px)`;
-          card.style.opacity = `${e}`;
+          card.style.opacity = `${clamp(e*2.2)}`;
           card.style.transform = `translate3d(-50%, calc(-50% + ${(1 - e) * 58}vh), 0) scale(0.9) rotate(${k % 2 === 0 ? -2.4 : 2.4}deg)`;
           card.style.zIndex = "9";
           card.style.pointerEvents = "none";
@@ -102,7 +102,7 @@ export default function PlacesShowcase({ places }: { places: Place[] }) {
       <section data-stage className="places-stage" aria-label="Places that teach">
         <p data-counter className="places-counter">Places that teach · 1 / {places.length}</p>
         {places.map((p) => (
-          <div key={p.title} data-word className="places-word" aria-hidden="true">{p.title} · {p.title}</div>
+          <div key={p.title} data-word className="places-word" aria-hidden="true">{p.title}</div>
         ))}
         {places.map((p) => (
           <Link key={p.title} data-card href={p.href} className="places-card" aria-label={p.title}>
