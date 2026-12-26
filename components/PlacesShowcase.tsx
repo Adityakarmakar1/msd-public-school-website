@@ -57,7 +57,7 @@ export default function PlacesShowcase({ places }: { places: Place[] }) {
           imgsEl[k].style.filter = `blur(${((1-sharp)*7).toFixed(2)}px)`;
           const zoom = 0.88 + 0.17 * ease(seg(t, 0.18, 0.85));
           const exit = seg(t, 0.8, 0.93);
-          const enter = seg(t, 0, 0.16);
+          const enter = k === 0 ? seg(t, 0, 0.16) : 1;
           const tilt = (k % 2 === 0 ? -1 : 1) * (1 - seg(t, 0, 0.4)) + (k % 2 === 0 ? -0.6 : 0.6);
           card.style.opacity = `${clamp(enter*2) * (1 - seg(t,0.94,1))}`;
           card.style.transform = `translate3d(-50%, calc(-50% + ${(1-enter)*46 - exit*58}vh), 0) scale(${zoom}) rotate(${tilt}deg)`;
