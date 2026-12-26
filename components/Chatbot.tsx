@@ -180,7 +180,7 @@ export default function Chatbot() {
       {open && (
         <section ref={panelRef} className={`chat-panel genie${settled ? " settled" : ""}`} role="dialog" aria-label="M.S.D. Public School assistant">
           <header className="chat-head">
-            <img src="/logo.svg" alt="" width={38} height={38} />
+            <img src="/media/msd/emblem.webp" alt="" width={38} height={38} />
             <div>
               <strong>School Assistant</strong>
               <span>M.S.D. Public School · Sidki</span>
