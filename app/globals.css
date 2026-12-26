@@ -974,3 +974,8 @@ html,body{overflow-x:hidden;overflow-x:clip}
 .site-header:not(.scrolled):not(.solid) .header-inner::before,.site-header:not(.scrolled):not(.solid) .header-inner::after{display:none!important}
 .site-header:not(.scrolled):not(.solid) :is(.nav-link,.menu-button){text-shadow:0 1px 8px rgba(5,16,28,.7)}
 .site-header:not(.scrolled):not(.solid) .brand-banner{filter:drop-shadow(0 1px 8px rgba(5,16,28,.55))}
+/* Navbar auto-hide when idle */
+.site-header{transition:opacity .35s ease,translate .35s ease!important}
+.site-header.header-idle{opacity:0;translate:0 -100%;pointer-events:none}
+.site-header.header-idle *{pointer-events:none!important}
+@media(prefers-reduced-motion:reduce){.site-header.header-idle{translate:none}}
