@@ -1,15 +1,28 @@
 "use client";
 import Link from "next/link";
 import { school } from "@/lib/content";
+import { useEffect, useRef } from "react";
 
 export default function Footer() {
+  const ref = useRef<HTMLElement>(null);
+
+  // Hide the floating buttons while the footer is on screen so they don't cover it.
+  useEffect(() => {
+    const io = new IntersectionObserver(
+      ([e]) => document.body.classList.toggle("footer-visible", e.isIntersecting),
+      { rootMargin: "0px 0px -120px 0px" },
+    );
+    if (ref.current) io.observe(ref.current);
+    return () => { io.disconnect(); document.body.classList.remove("footer-visible"); };
+  }, []);
+
   return (
-    <footer className="site-footer">
+    <footer className="site-footer" ref={ref}>
       <div className="wrap">
         <div className="footer-grid">
           <div className="footer-brand">
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src="/media/msd/logo-banner-light.webp" alt="M.S.D. Public School, Sidki, Saharanpur" width={900} height={279} />
+            <img src="/media/msd/logo-banner-light.webp" alt="M.S.D. Public School, Sidki, Saharanpur" width={900} height={279} style={{ height: "auto" }} />
             <p style={{ maxWidth: "38ch" }}>
               The school aims to instill strong ethics and moral values, and to develop a
               technology-savvy personality in every student.
