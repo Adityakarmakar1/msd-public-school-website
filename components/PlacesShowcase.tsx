@@ -47,7 +47,7 @@ export default function PlacesShowcase({ places }: { places: Place[] }) {
       const vh = window.innerHeight;
       panels.forEach((panel, i) => {
         const r = panel.getBoundingClientRect();
-        if (r.top < vh * 0.65 && r.bottom > vh * 0.35 && currentBg !== i) {
+        if (r.top < vh * 0.45 && r.bottom > vh * 0.35 && currentBg !== i) {
           currentBg = i;
           wrap.style.background = BG[i];
           wrap.style.color = FG[i];

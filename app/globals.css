@@ -975,3 +975,9 @@ body.chat-animating .marquee-track,body.chat-animating .companion,body.chat-anim
   .places .places-meta{max-width:100%}
 }
 @media(prefers-reduced-motion:reduce){.place-track{animation:none}.places{transition:none}}
+
+/* Places QA fixes: one screen per panel */
+.place{min-height:100dvh;padding:11vh 5vw 6vh}
+.place-stage{margin:2vh 0}
+.places .places-card{width:min(780px,42vw)}
+@media(max-width:767px){.place{min-height:100dvh;padding:11vh 20px 5vh}.places .places-card{width:88vw}}
