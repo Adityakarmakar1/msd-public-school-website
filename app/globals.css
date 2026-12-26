@@ -981,3 +981,23 @@ body.chat-animating .marquee-track,body.chat-animating .companion,body.chat-anim
 .place-stage{margin:2vh 0}
 .places .places-card{width:min(780px,42vw)}
 @media(max-width:767px){.place{min-height:100dvh;padding:11vh 20px 5vh}.places .places-card{width:88vw}}
+
+/* Places v3 — locked stage, scroll-controlled word, zoom dwell */
+.places-locked{height:900vh;position:relative}
+.places-stage{position:sticky;top:0;height:100dvh;overflow:hidden;background:#23282B;color:#F6F1E5}
+.places-stage .places-counter{position:absolute;left:5vw;top:112px;z-index:30;margin:0;font-family:var(--mono,monospace);font-size:15px;letter-spacing:.12em;text-transform:uppercase}
+.places-word{position:absolute;left:50%;top:54%;white-space:nowrap;font-family:var(--serif);font-weight:600;
+  font-size:15.5vw;line-height:.95;letter-spacing:-.03em;z-index:1;pointer-events:none;will-change:transform,opacity;opacity:0}
+.places-stage .places-card{position:absolute;left:50%;top:53%;width:min(800px,44vw);aspect-ratio:1.32;border-radius:20px;overflow:hidden;z-index:10;
+  box-shadow:0 44px 96px rgba(0,0,0,.38);will-change:transform,opacity;background:#102A42;opacity:0}
+.places-stage .places-card canvas{width:100%;height:100%;display:block;image-rendering:pixelated}
+.places-stage .place-foot{position:absolute;left:5vw;right:5vw;bottom:6vh;z-index:30;display:flex;justify-content:space-between;align-items:flex-end;gap:32px;opacity:0;will-change:transform,opacity}
+.places-stage .places-meta{position:static;max-width:45vw}
+@media(max-width:767px){
+  .places-locked{height:820vh}
+  .places-stage .places-counter{left:20px;top:96px;font-size:12px}
+  .places-word{font-size:22vw;top:42%}
+  .places-stage .places-card{width:88vw;top:44%;aspect-ratio:1.15}
+  .places-stage .place-foot{left:20px;right:20px;bottom:4.5vh;flex-direction:column;align-items:flex-start;gap:14px}
+  .places-stage .places-meta{max-width:100%}
+}
