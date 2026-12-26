@@ -20,7 +20,7 @@ export default function Header({ solid = false }: { solid?: boolean }) {
       if (!el || window.scrollY <= 24) return; // always visible at the top
       // Stay while the user is using it.
       if (el.matches(":hover") || el.querySelector(":focus-visible, .nav-item.open")) {
-        timer = window.setTimeout(hide, 1000);
+        timer = window.setTimeout(hide, 500);
         return;
       }
       setIdle(true);
@@ -28,7 +28,7 @@ export default function Header({ solid = false }: { solid?: boolean }) {
     const wake = () => {
       setIdle(false);
       window.clearTimeout(timer);
-      timer = window.setTimeout(hide, 1000);
+      timer = window.setTimeout(hide, 500);
     };
     const events = ["scroll", "mousemove", "wheel", "touchstart", "touchmove", "pointerdown", "keydown"];
     events.forEach((e) => window.addEventListener(e, wake, { passive: true }));
