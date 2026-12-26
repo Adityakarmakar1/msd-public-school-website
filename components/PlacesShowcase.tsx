@@ -54,7 +54,7 @@ export default function PlacesShowcase({ places }: { places: Place[] }) {
         if (k === i) {
           // Locked phase: depixelate (0-.3), zoom forward (.15-.75), word scrolls L->R, meta fades (.45-.7), exit (.85-1)
           const sharp = seg(t, 0, 0.18);
-          imgsEl[k].style.filter = sharp >= 1 ? 'none' : `blur(${(1-sharp)*18}px)`;
+          imgsEl[k].style.filter = `blur(${((1-sharp)*7).toFixed(2)}px)`;
           const zoom = 0.88 + 0.17 * ease(seg(t, 0.18, 0.85));
           const exit = seg(t, 0.84, 1);
           const enter = seg(t, 0, 0.16);
@@ -72,7 +72,7 @@ export default function PlacesShowcase({ places }: { places: Place[] }) {
           meta.style.pointerEvents = mIn > 0.6 && exit < 0.4 ? "auto" : "none";
         } else if (k === next && t > 0.8) {
           const e = seg(t, 0.8, 1);
-          imgsEl[k].style.filter = `blur(${14 - e*8}px)`;
+          imgsEl[k].style.filter = `blur(${(14 - e*7).toFixed(2)}px)`;
           card.style.opacity = `${e}`;
           card.style.transform = `translate3d(-50%, calc(-50% + ${(1 - e) * 58}vh), 0) scale(0.9) rotate(${k % 2 === 0 ? -2.4 : 2.4}deg)`;
           card.style.zIndex = "9";
