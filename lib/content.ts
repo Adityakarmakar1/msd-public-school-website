@@ -191,7 +191,13 @@ export const newsPosts = [
 ];
 
 export const nav: { label: string; href?: string; children?: { label: string; href: string }[] }[] = [
-
+  { label: "About", children: [
+    { label: "About the School", href: "/about/" },
+    { label: "Principal’s Message", href: "/principal/" },
+    { label: "Manager’s Message", href: "/manager/" }] },
+  { label: "Information", children: [
+    { label: "Admission", href: "/about-us/admission/" },
+    { label: "School Rules", href: "/school-rules/" }] },
   { label: "Campus", children: [
     { label: "Infrastructure", href: "/infrastructure/" },
     { label: "Science Labs", href: "/science-labs/" },
@@ -207,16 +213,9 @@ export const nav: { label: string; href?: string; children?: { label: string; hr
     { label: "Curriculum", href: "/curriculum/" },
     { label: "Exam Schedule", href: "/exam-schedule/" },
     { label: "Staff", href: "/staff/" }] },
-  { label: "Information", children: [
-    { label: "Admission", href: "/about-us/admission/" },
-    { label: "School Rules", href: "/school-rules/" }] },
-  { label: "CBSE", children: [
+  { label: "Gallery", href: "/gallery/" },
+  { label: "CBSE Documents", children: [
     { label: "Transfer Certificate", href: "/tc/" },
     { label: "Mandatory Public Disclosure", href: "/mandatory-public-disclosure/" }] },
-  { label: "About", children: [
-    { label: "About the School", href: "/about/" },
-    { label: "Principal’s Message", href: "/principal/" },
-    { label: "Manager’s Message", href: "/manager/" }] },
-  { label: "Gallery", href: "/gallery/" },
   { label: "Contact", href: "/contact-us/" },
 ];

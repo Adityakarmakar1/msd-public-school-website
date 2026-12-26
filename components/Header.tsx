@@ -9,35 +9,6 @@ export default function Header({ solid = false }: { solid?: boolean }) {
   const [mobile, setMobile] = useState(false);
   const [mobileGroup, setMobileGroup] = useState<string | null>(null);
   const navRef = useRef<HTMLElement>(null);
-  const headerRef = useRef<HTMLElement>(null);
-  const [idle, setIdle] = useState(false);
-
-  // Fade the navbar out after 1s without movement; any movement brings it back.
-  useEffect(() => {
-    let timer: number | undefined;
-    const hide = () => {
-      const el = headerRef.current;
-      if (!el || window.scrollY <= 24) return; // always visible at the top
-      // Stay while the user is using it.
-      if (el.matches(":hover") || el.querySelector(":focus-visible, .nav-item.open")) {
-        timer = window.setTimeout(hide, 500);
-        return;
-      }
-      setIdle(true);
-    };
-    const wake = () => {
-      setIdle(false);
-      window.clearTimeout(timer);
-      timer = window.setTimeout(hide, 500);
-    };
-    const events = ["scroll", "mousemove", "wheel", "touchstart", "touchmove", "pointerdown", "keydown"];
-    events.forEach((e) => window.addEventListener(e, wake, { passive: true }));
-    wake();
-    return () => {
-      window.clearTimeout(timer);
-      events.forEach((e) => window.removeEventListener(e, wake));
-    };
-  }, []);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 24);
@@ -79,11 +50,15 @@ export default function Header({ solid = false }: { solid?: boolean }) {
           </filter>
         </defs>
       </svg>
-      <header ref={headerRef} className={`site-header${scrolled ? " scrolled" : ""}${solid ? " solid" : ""}${idle ? " header-idle" : ""}`}>
+      <header className={`site-header${scrolled ? " scrolled" : ""}${solid ? " solid" : ""}`}>
         <div className="wrap header-inner">
           <Link href="/" className="brand" aria-label="M.S.D. Public School — home">
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img className="brand-banner" src={scrolled || solid ? "/media/msd/logo-banner.webp" : "/media/msd/logo-banner-light.webp"} alt="" width={900} height={279} />
+            <img src="/logo.svg" alt="" width={52} height={46} />
+            <span>
+              <span className="brand-name">{school.name}</span><br />
+              <span className="brand-sub">{school.place}</span>
+            </span>
           </Link>
           <nav className="main-nav" aria-label="Main navigation" ref={navRef}>
             {nav.map((item) =>
@@ -119,7 +94,8 @@ export default function Header({ solid = false }: { solid?: boolean }) {
           <div className="mm-head">
             <span className="mm-brand">
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img className="brand-banner" src="/media/msd/logo-banner.webp" alt="M.S.D. Public School, Sidki, Saharanpur" width={900} height={279} />
+              <img src="/logo.svg" alt="" aria-hidden="true" />
+              <span>{school.name}<small>{school.place}</small></span>
             </span>
             <button type="button" className="mm-close" aria-label="Close menu"
               onClick={() => setMobile(false)}>✕</button>

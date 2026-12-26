@@ -4,6 +4,7 @@ import Footer from "@/components/Footer";
 import { Reveal } from "@/components/Motion";
 import { OpeningScene, StoryV3, ProgrammeIndex, HelixCanvas, WordScrub, DotRail, Companion, GlassFX, ScrollThread, PopReveals } from "@/components/HomeV3";
 import Chatbot from "@/components/Chatbot";
+import PlacesShowcase from "@/components/PlacesShowcase";
 import { newsPosts, school } from "@/lib/content";
 import { galleryImages } from "@/lib/media";
 
@@ -147,30 +148,8 @@ export default function Home() {
           </div>
         </section>
 
-        {/* Campus matrix */}
-        <section className="section paper stack-panel" id="campus">
-          <div className="wrap">
-            <div style={{ display: "flex", justifyContent: "space-between", alignItems: "baseline", flexWrap: "wrap", gap: 16 }}>
-              <div>
-                <p className="eyebrow">Campus</p>
-                <h2 style={{ fontSize: "clamp(40px,5.5vw,82px)", margin: "12px 0 40px" }}>Places that teach</h2>
-              </div>
-              <Link href="/gallery/" style={{ fontWeight: 800, color: "var(--gold-dark)" }}>Explore the gallery →</Link>
-            </div>
-            <div className="campus-matrix">
-              {campus.map((c) => (
-                <Link key={c.href} className={`campus-tile ${c.cls}`} href={c.href} aria-label={c.title}>
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img src={c.image} alt={c.alt} loading="lazy" />
-                  <span className="cap">
-                    <h3>{c.title} <span className="arr" aria-hidden="true">→</span></h3>
-                    <p>{c.text}</p>
-                  </span>
-                </Link>
-              ))}
-            </div>
-          </div>
-        </section>
+        {/* Places that teach — selected-works showcase */}
+        <PlacesShowcase places={campus} />
 
         {/* Leadership */}
         <section className="section">
