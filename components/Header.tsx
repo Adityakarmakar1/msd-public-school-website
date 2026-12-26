@@ -54,7 +54,7 @@ export default function Header({ solid = false }: { solid?: boolean }) {
         <div className="wrap header-inner">
           <Link href="/" className="brand" aria-label="M.S.D. Public School — home">
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img className="brand-banner" src="/media/msd/logo-banner.webp" alt="" width={900} height={279} />
+            <img className="brand-banner" src={scrolled || solid ? "/media/msd/logo-banner.webp" : "/media/msd/logo-banner-light.webp"} alt="" width={900} height={279} />
           </Link>
           <nav className="main-nav" aria-label="Main navigation" ref={navRef}>
             {nav.map((item) =>
