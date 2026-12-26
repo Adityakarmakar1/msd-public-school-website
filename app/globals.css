@@ -925,3 +925,7 @@ body.chat-animating .marquee-track,body.chat-animating .companion,body.chat-anim
 .chat-panel{bottom:204px;height:min(640px,calc(100dvh - 300px))}
 .chat-body{padding-top:18px}
 @media(max-width:767px){.chat-panel{bottom:188px;height:min(600px,calc(100dvh - 276px))}}
+
+/* Banner logo in nav: light frosted panel keeps the dark wordmark readable */
+.site-header .brand img.brand-banner,.mm-brand img.brand-banner{width:auto;height:52px;object-fit:contain;padding:4px 12px;border:0;border-radius:999px;background:rgba(255,255,255,.9)}
+@media(max-width:767px){.site-header .brand img.brand-banner,.mm-brand img.brand-banner{height:44px;padding:4px 8px}}
