@@ -62,7 +62,7 @@ export default function PlacesShowcase({ places }: { places: Place[] }) {
       const next = Math.min(places.length - 1, i + 1);
       const bgT = ease(seg(t, 0.82, 1));
       stage.style.background = mix(BG[i], BG[next], bgT);
-      stage.style.color = mix(FG[i], FG[next], bgT);
+      stage.style.color = bgT < 0.5 ? FG[i] : FG[next];
       counter.textContent = `Places that teach · ${i + 1} / ${places.length}`;
 
       places.forEach((_, k) => {

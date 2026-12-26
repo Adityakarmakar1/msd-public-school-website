@@ -1001,3 +1001,5 @@ body.chat-animating .marquee-track,body.chat-animating .companion,body.chat-anim
   .places-stage .place-foot{left:20px;right:20px;bottom:4.5vh;flex-direction:column;align-items:flex-start;gap:14px}
   .places-stage .places-meta{max-width:100%}
 }
+.places-locked{height:990vh}
+@media(max-width:767px){.places-locked{height:900vh}}
