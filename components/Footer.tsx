@@ -23,11 +23,11 @@ export default function Footer() {
           <div className="footer-brand">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img src="/media/msd/logo-banner-light.webp" alt="M.S.D. Public School, Sidki, Saharanpur" width={900} height={279} style={{ height: "auto" }} />
+            <p className="eyebrow on-dark">{school.motto}</p>
             <p style={{ maxWidth: "38ch" }}>
               The school aims to instill strong ethics and moral values, and to develop a
               technology-savvy personality in every student.
             </p>
-            <p className="eyebrow on-dark">{school.motto}</p>
           </div>
           <nav aria-label="School">
             <h3>School</h3>
