@@ -40,7 +40,7 @@ export function OpeningScene() {
     seq.to(q("[data-intro-overlay]"), { backgroundColor: "#081B2A", duration: 0.9, ease: "none" }, 1.5);
     seq.fromTo(q("[data-intro-word]"), { opacity: 0, y: 26, scale: .96 }, { opacity: 1, y: 0, scale: 1, duration: .55 }, 0.25);
     seq.to(q("[data-intro-word]"), { opacity: 0, y: -34, scale: 1.06, letterSpacing: ".02em", duration: .7, ease: "power3.inOut" }, 1.75);
-    seq.to(q("[data-intro-overlay]"), { opacity: 0, duration: 0.45, ease: "power2.out" }, 2.55);
+    seq.to(q("[data-intro-overlay]"), { opacity: 0, duration: 0.5, ease: "power2.out" }, 1.7);
     // Hero settle beneath
     seq.from(q("[data-gold-edge]"), { scaleY: 0.05, duration: 0.42, transformOrigin: "bottom" }, 2.1);
     if (!mobile) {
@@ -51,10 +51,10 @@ export function OpeningScene() {
     }
     seq.fromTo(q("[data-hero-aperture]"), { clipPath: "inset(30% 36% 32% 36% round 24px)" }, { clipPath: "inset(0% 0% 0% 0% round 0px)", duration: 1.25, ease: "power4.inOut" }, 1.65);
     seq.fromTo(q("[data-hero-title]"), { color: "#102A42", opacity: 0 }, { color: "#FFFDF6", opacity: 1, duration: 1.1, ease: "power2.inOut" }, 1.8);
-    seq.from(q(".opening-copy"), { backgroundColor: "rgba(8,27,42,0)", borderColor: "rgba(255,255,255,0)", backdropFilter: "blur(0px)", duration: .8 }, 2.5);
+    seq.from(q(".opening-copy"), { backgroundColor: "rgba(8,27,42,0)", borderColor: "rgba(255,255,255,0)", backdropFilter: "blur(0px)", duration: .8 }, 2.7);
     const hdr = document.querySelector("header");
-    if (hdr) seq.from(hdr, { y: -90, opacity: 0, duration: .7, ease: "power3.out" }, 2.65);
-    seq.from(q("[data-hero-fade]"), { y: 30, opacity: 0, scale: .96, duration: 0.6, stagger: 0.1, ease: "back.out(1.6)" }, 2.8);
+    if (hdr) seq.from(hdr, { y: -90, opacity: 0, duration: .7, ease: "power3.out" }, 2.85);
+    seq.from(q("[data-hero-fade]"), { y: 30, opacity: 0, scale: .96, duration: 0.6, stagger: 0.13, ease: "back.out(1.6)" }, 3.0);
     const interrupt = () => { seq.progress(1); };
     window.addEventListener("scroll", interrupt, { passive: true, once: true });
     // Hero-exit collage: frame shrinks, giant word revealed behind
