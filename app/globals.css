@@ -1302,3 +1302,8 @@ header.site-header{opacity:1}
 .slab-scene{width:min(740px,60vw);aspect-ratio:1.4}
 .slab-edge{border-radius:6px;filter:none;background:linear-gradient(180deg,#B79CFF 0%,#7B5CE0 45%,#C44D8E 100%)}
 @media(max-width:767px){.slab-scene{width:90vw;aspect-ratio:1.05}.slab-stage{padding-top:180px}}
+
+/* Dynamic liquid glass slab */
+.slab-side{backdrop-filter:url(#liquid-glass) blur(6px) saturate(1.7);-webkit-backdrop-filter:blur(16px) saturate(1.7);
+  background:linear-gradient(150deg,rgba(150,120,255,.28),rgba(23,49,77,.42) 45%,rgba(243,196,92,.24))}
+.slab-shine{background:linear-gradient(105deg,transparent calc(var(--shine,50%) - 28%),rgba(255,255,255,.5) var(--shine,50%),transparent calc(var(--shine,50%) + 28%))}
