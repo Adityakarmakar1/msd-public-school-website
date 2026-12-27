@@ -19,7 +19,8 @@ export default function GlassSlab({ items }: { items: SlabItem[] }) {
       smooth += (target - smooth) * 0.1;
       if (Math.abs(target - smooth) < 0.0004) smooth = target;
       const f = smooth * (items.length - 1);
-      slab.style.transform = `rotateX(-4deg) rotateY(${-f * 180}deg)`;
+      const a = f * Math.PI;
+      slab.style.transform = `translate3d(0, ${Math.sin(a) * -14}px, 0) rotateX(${-6 + Math.sin(a) * 9}deg) rotateY(${-f * 180}deg) rotateZ(${Math.sin(a) * 3.5}deg)`;
       raf = requestAnimationFrame(loop);
     };
     loop();
