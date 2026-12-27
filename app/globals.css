@@ -1110,3 +1110,4 @@ html,body{overflow-x:hidden;overflow-x:clip}
 .site-header.header-idle{opacity:0;translate:0 -100%;pointer-events:none}
 .site-header.header-idle *{pointer-events:none!important}
 @media(prefers-reduced-motion:reduce){.site-header.header-idle{translate:none}}
+header.site-header{opacity:1}

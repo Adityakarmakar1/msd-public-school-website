@@ -42,7 +42,7 @@ export function OpeningScene() {
     seq.to(q("[data-hero-aperture]"), { clipPath: "inset(0% 0% 0% 0% round 0px)", duration: 1.25, ease: "power4.inOut" }, 2.0);
     seq.to(q(".opening-copy"), { backgroundColor: "rgba(10,32,52,.30)", borderColor: "rgba(255,255,255,.35)", backdropFilter: "blur(6px)", duration: .8 }, 3.35);
     const hdr = document.querySelector("header");
-    if (hdr) seq.from(hdr, { y: -90, opacity: 0, duration: .7, ease: "power3.out" }, 2.9);
+    if (hdr) seq.fromTo(hdr, { y: -90, opacity: 0 }, { y: 0, opacity: 1, duration: .7, ease: "power3.out", clearProps: "transform,opacity" }, 2.9);
     seq.from(q("[data-hero-fade]"), { y: 30, opacity: 0, scale: .96, duration: 0.6, stagger: 0.13, ease: "back.out(1.6)" }, 3.05);
     if (!mobile) {
       seq.from(q("[data-opening-still]"), {
