@@ -1113,3 +1113,4 @@ html,body{overflow-x:hidden;overflow-x:clip}
 header.site-header{opacity:1}
 .intro-photo{top:13vh;bottom:auto;left:6vw;right:auto}
 @media(max-width:767px){.intro-photo{top:11vh;left:16px;right:auto;width:64vw}}
+.opening-media img{object-position:50% 62%}

@@ -29,7 +29,7 @@ export function OpeningScene() {
     // Atmosphera-style: same title throughout, photo clip-unfurls behind it, colour flips
     seq.set(q("[data-intro-overlay]"), { opacity: 1, pointerEvents: "none", backgroundColor: "transparent" }, 0);
     [0,1,2].forEach((i)=>{ seq.fromTo(q(`[data-intro-photo="${i}"]`), {opacity:0, scale:.92, rotate:i%2?2:-2}, {opacity:1, scale:1, rotate:i%2?1.5:-1.5, duration:.4, ease:"back.out(1.6)"}, .25+i*.5); });
-    seq.to(q("[data-intro-photo-wrap]"), {opacity:0, scale:.96, duration:.45}, 1.75);
+    seq.to(q("[data-intro-photo-wrap]"), {opacity:0, scale:.96, duration:.5}, 2.0);
     seq.set(q("[data-opening-frame]"), { backgroundColor: "rgba(0,0,0,0)" }, 0);
     seq.set(q(".opening-copy"), { backgroundColor: "rgba(8,27,42,0)", borderColor: "rgba(255,255,255,0)", backdropFilter: "blur(0px)", boxShadow: "none" }, 0);
     seq.fromTo(root.current, { backgroundColor: "#F6F1E5" }, { backgroundColor: "#081B2A", duration: 1.2, ease: "power2.inOut" }, 2.0);
@@ -38,7 +38,7 @@ export function OpeningScene() {
     seq.fromTo(q(".opening-copy .eyebrow"), { color: "#8A5A00", opacity: 0 }, { opacity: 1, duration: .5 }, 0.35);
     seq.fromTo(q("[data-hero-aperture]"),
       { clipPath: mobile ? "inset(6% 28% 64% 4% round 20px)" : "inset(6% 58% 60% 6% round 20px)", opacity: 0 },
-      { opacity: 1, duration: .35 }, 1.8);
+      { opacity: 1, duration: .5 }, 2.0);
     seq.to(q("[data-hero-aperture]"), { clipPath: "inset(0% 0% 0% 0% round 0px)", duration: 1.25, ease: "power4.inOut" }, 2.0);
     seq.to(q(".opening-copy"), { backgroundColor: "rgba(10,32,52,.30)", borderColor: "rgba(255,255,255,.35)", backdropFilter: "blur(6px)", duration: .8 }, 3.35);
     const hdr = document.querySelector("header");
