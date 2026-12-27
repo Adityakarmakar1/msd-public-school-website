@@ -1114,3 +1114,4 @@ header.site-header{opacity:1}
 .intro-photo{top:13vh;bottom:auto;left:6vw;right:auto}
 @media(max-width:767px){.intro-photo{top:11vh;left:16px;right:auto;width:64vw}}
 .opening-media img{object-position:50% 62%}
+@media(min-width:768px){.intro-photo{top:15vh;right:7vw;left:auto;width:min(400px,30vw)}}
