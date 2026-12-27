@@ -1268,3 +1268,13 @@ header.site-header{opacity:1}
 .slab-side{will-change:transform;transform:translateZ(0)}
 .slab-back{transform:rotateY(180deg) translateZ(0)}
 .slab-side{background:linear-gradient(150deg,rgba(23,49,77,.88),rgba(16,42,66,.82) 45%,rgba(60,44,14,.78))}
+#programme{border-radius:0}
+#programme .wrap>.eyebrow,#programme .wrap>h2{position:sticky;top:96px;z-index:6;text-align:center}
+#programme .wrap>h2{top:122px;margin-bottom:0!important}
+.slab-front{transform:translateZ(24px)}
+.slab-back{transform:rotateY(180deg) translateZ(24px)}
+.slab-edge{display:block;width:48px;border-radius:24px;
+  background:linear-gradient(90deg,rgba(243,196,92,.75),rgba(255,253,246,.95) 45%,rgba(140,190,255,.7))}
+.slab-edge-r{transform:rotateY(90deg) translateZ(24px)}
+.slab-edge-l{transform:rotateY(-90deg) translateZ(24px)}
+.slab-stage{padding-top:150px}
