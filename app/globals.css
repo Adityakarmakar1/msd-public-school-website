@@ -1267,3 +1267,4 @@ header.site-header{opacity:1}
 .slab{will-change:transform;backface-visibility:hidden}
 .slab-side{will-change:transform;transform:translateZ(0)}
 .slab-back{transform:rotateY(180deg) translateZ(0)}
+.slab-side{background:linear-gradient(150deg,rgba(23,49,77,.88),rgba(16,42,66,.82) 45%,rgba(60,44,14,.78))}
