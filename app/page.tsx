@@ -5,6 +5,7 @@ import { Reveal } from "@/components/Motion";
 import { OpeningScene, StoryV3, ProgrammeIndex, HelixCanvas, WordScrub, DotRail, Companion, GlassFX, ScrollThread, PopReveals } from "@/components/HomeV3";
 import Chatbot from "@/components/Chatbot";
 import PlacesShowcase from "@/components/PlacesShowcase";
+import GlassSlab from "@/components/GlassSlab";
 import { newsPosts, school } from "@/lib/content";
 import { galleryImages } from "@/lib/media";
 
@@ -118,7 +119,7 @@ export default function Home() {
           <div className="wrap">
             <p className="eyebrow">Our learn-based programme</p>
             <h2 style={{ fontSize: "clamp(40px,5.5vw,82px)", margin: "12px 0 40px" }}>Why choose us</h2>
-            <ProgrammeIndex items={programme} />
+            <GlassSlab items={programme} />
           </div>
         </section>
 
