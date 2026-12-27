@@ -1111,3 +1111,5 @@ html,body{overflow-x:hidden;overflow-x:clip}
 .site-header.header-idle *{pointer-events:none!important}
 @media(prefers-reduced-motion:reduce){.site-header.header-idle{translate:none}}
 header.site-header{opacity:1}
+.intro-photo{top:13vh;bottom:auto;left:6vw;right:auto}
+@media(max-width:767px){.intro-photo{top:11vh;left:16px;right:auto;width:64vw}}

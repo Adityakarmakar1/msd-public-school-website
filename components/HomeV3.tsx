@@ -37,7 +37,7 @@ export function OpeningScene() {
     seq.to(q("[data-hero-title]"), { color: "#FFFDF6", duration: 0.95, ease: "power2.inOut" }, 2.05);
     seq.fromTo(q(".opening-copy .eyebrow"), { color: "#8A5A00", opacity: 0 }, { opacity: 1, duration: .5 }, 0.35);
     seq.fromTo(q("[data-hero-aperture]"),
-      { clipPath: mobile ? "inset(60% 6% 16% 34% round 20px)" : "inset(36% 5% 30% 60% round 20px)", opacity: 0 },
+      { clipPath: mobile ? "inset(6% 28% 64% 4% round 20px)" : "inset(6% 58% 60% 6% round 20px)", opacity: 0 },
       { opacity: 1, duration: .35 }, 1.8);
     seq.to(q("[data-hero-aperture]"), { clipPath: "inset(0% 0% 0% 0% round 0px)", duration: 1.25, ease: "power4.inOut" }, 2.0);
     seq.to(q(".opening-copy"), { backgroundColor: "rgba(10,32,52,.30)", borderColor: "rgba(255,255,255,.35)", backdropFilter: "blur(6px)", duration: .8 }, 3.35);
