@@ -421,7 +421,7 @@ export function Companion() {
   return (
     <a className="companion" href="/about-us/admission/" aria-label="Admission information">
       {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img src="/logo.svg" alt="" aria-hidden="true" />
+      <img src="/media/msd/emblem.webp" alt="" aria-hidden="true" />
       Admission →
     </a>
   );
