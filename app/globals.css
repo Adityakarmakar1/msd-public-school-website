@@ -1319,3 +1319,6 @@ header.site-header{opacity:1}
 .slab-edge-l{left:-7px}
 @media(max-width:767px){#programme .wrap>.eyebrow,#programme .wrap>h2{text-align:center;max-width:none}
 .slab-stage{align-items:center;padding-right:0;padding-top:180px}.slab-scene{width:90vw}}
+.slab-edge{display:none}
+.slab-stage{padding-top:170px}
+@media(max-width:767px){.slab-stage{padding-top:200px}}
