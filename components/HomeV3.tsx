@@ -27,28 +27,30 @@ export function OpeningScene() {
     });
     tl.current = seq;
     // Atmosphera-style: same title throughout, photo clip-unfurls behind it, colour flips
-    seq.set(q("[data-intro-overlay]"), { opacity: 0, pointerEvents: "none" }, 0);
+    seq.set(q("[data-intro-overlay]"), { opacity: 1, pointerEvents: "none", backgroundColor: "transparent" }, 0);
+    [0,1,2].forEach((i)=>{ seq.fromTo(q(`[data-intro-photo="${i}"]`), {opacity:0, scale:.92, rotate:i%2?2:-2}, {opacity:1, scale:1, rotate:i%2?1.5:-1.5, duration:.4, ease:"back.out(1.6)"}, .25+i*.5); });
+    seq.to(q("[data-intro-photo-wrap]"), {opacity:0, scale:.96, duration:.45}, 1.75);
     seq.set(q("[data-opening-frame]"), { backgroundColor: "rgba(0,0,0,0)" }, 0);
     seq.set(q(".opening-copy"), { backgroundColor: "rgba(8,27,42,0)", borderColor: "rgba(255,255,255,0)", backdropFilter: "blur(0px)", boxShadow: "none" }, 0);
-    seq.fromTo(root.current, { backgroundColor: "#F6F1E5" }, { backgroundColor: "#081B2A", duration: 1.2, ease: "power2.inOut" }, 1.0);
+    seq.fromTo(root.current, { backgroundColor: "#F6F1E5" }, { backgroundColor: "#081B2A", duration: 1.2, ease: "power2.inOut" }, 2.0);
     seq.fromTo(q("[data-hero-title]"), { color: "#102A42", opacity: 0 }, { opacity: 1, duration: .6 }, 0.1);
-    seq.to(q("[data-hero-title]"), { color: "#FFFDF6", duration: 0.95, ease: "power2.inOut" }, 1.0);
+    seq.to(q("[data-hero-title]"), { color: "#FFFDF6", duration: 0.95, ease: "power2.inOut" }, 2.05);
     seq.fromTo(q(".opening-copy .eyebrow"), { color: "#8A5A00", opacity: 0 }, { opacity: 1, duration: .5 }, 0.35);
     seq.fromTo(q("[data-hero-aperture]"),
-      { clipPath: mobile ? "inset(46% 16% 30% 10% round 20px)" : "inset(42% 52% 34% 24% round 20px)", opacity: 0 },
-      { opacity: 1, duration: .35 }, 0.55);
-    seq.to(q("[data-hero-aperture]"), { clipPath: "inset(0% 0% 0% 0% round 0px)", duration: 1.25, ease: "power4.inOut" }, 1.0);
-    seq.to(q(".opening-copy"), { backgroundColor: "rgba(10,32,52,.30)", borderColor: "rgba(255,255,255,.35)", backdropFilter: "blur(6px)", duration: .8 }, 2.3);
+      { clipPath: mobile ? "inset(60% 6% 16% 34% round 20px)" : "inset(36% 5% 30% 60% round 20px)", opacity: 0 },
+      { opacity: 1, duration: .35 }, 1.8);
+    seq.to(q("[data-hero-aperture]"), { clipPath: "inset(0% 0% 0% 0% round 0px)", duration: 1.25, ease: "power4.inOut" }, 2.0);
+    seq.to(q(".opening-copy"), { backgroundColor: "rgba(10,32,52,.30)", borderColor: "rgba(255,255,255,.35)", backdropFilter: "blur(6px)", duration: .8 }, 3.35);
     const hdr = document.querySelector("header");
-    if (hdr) seq.from(hdr, { y: -90, opacity: 0, duration: .7, ease: "power3.out" }, 1.9);
-    seq.from(q("[data-hero-fade]"), { y: 30, opacity: 0, scale: .96, duration: 0.6, stagger: 0.13, ease: "back.out(1.6)" }, 2.05);
+    if (hdr) seq.from(hdr, { y: -90, opacity: 0, duration: .7, ease: "power3.out" }, 2.9);
+    seq.from(q("[data-hero-fade]"), { y: 30, opacity: 0, scale: .96, duration: 0.6, stagger: 0.13, ease: "back.out(1.6)" }, 3.05);
     if (!mobile) {
       seq.from(q("[data-opening-still]"), {
         x: (i: number) => (i ? 45 : -40), y: 26, rotate: (i: number) => (i ? 3 : -3),
         opacity: 0, duration: 0.6, stagger: 0.1, ease: "back.out(1.5)",
-      }, 2.2);
+      }, 3.2);
     }
-    seq.from(q(".hero-sticker"), { scale: 0, rotate: 14, opacity: 0, duration: .55, ease: "back.out(2)" }, 2.35);
+    seq.from(q(".hero-sticker"), { scale: 0, rotate: 14, opacity: 0, duration: .55, ease: "back.out(2)" }, 3.35);
     const interrupt = () => { seq.progress(1); };
     window.addEventListener("scroll", interrupt, { passive: true, once: true });
     // Hero-exit collage: frame shrinks, giant word revealed behind
