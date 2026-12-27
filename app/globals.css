@@ -1295,3 +1295,10 @@ header.site-header{opacity:1}
 .slab-edge-r{left:calc(100% - 24px);right:auto;transform:rotateY(90deg);transform-origin:center}
 .slab-edge-l{left:-24px;transform:rotateY(90deg);transform-origin:center}
 #programme{position:relative;z-index:3}
+
+/* Slab v5 centred flareshoot layout */
+#programme .wrap>.eyebrow,#programme .wrap>h2{text-align:center;max-width:none;margin-left:auto;margin-right:auto}
+.slab-stage{align-items:center;padding-right:0;padding-top:190px;justify-content:flex-start}
+.slab-scene{width:min(740px,60vw);aspect-ratio:1.4}
+.slab-edge{border-radius:6px;filter:none;background:linear-gradient(180deg,#B79CFF 0%,#7B5CE0 45%,#C44D8E 100%)}
+@media(max-width:767px){.slab-scene{width:90vw;aspect-ratio:1.05}.slab-stage{padding-top:180px}}
