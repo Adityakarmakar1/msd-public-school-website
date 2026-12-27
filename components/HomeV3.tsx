@@ -19,12 +19,6 @@ export function OpeningScene() {
 
   useGSAP(() => {
     if (reduce || !root.current) { setSettled(true); setIntroDone(true); return; }
-    let seen = false;
-    try {
-      seen = sessionStorage.getItem("msd-opening-seen") === "1";
-      sessionStorage.setItem("msd-opening-seen", "1");
-    } catch { /* storage unavailable */ }
-    if (seen) { setSettled(true); setIntroDone(true); return; }
     const q = gsap.utils.selector(root);
     const mobile = window.matchMedia("(max-width: 767px)").matches;
     const seq = gsap.timeline({
@@ -42,19 +36,25 @@ export function OpeningScene() {
       { width: mobile ? "62vw" : 340, height: mobile ? "42vw" : 227 },
       { width: () => window.innerWidth - (mobile ? 32 : Math.min(160, window.innerWidth * 0.089)),
         height: () => Math.min(window.innerHeight * 0.8, 780),
-        duration: 0.85, ease: "power3.inOut" }, 1.55);
-    seq.to(q("[data-intro-overlay]"), { backgroundColor: "#081B2A", duration: 0.5, ease: "none" }, 1.55);
-    seq.to(q("[data-intro-overlay]"), { opacity: 0, duration: 0.35, ease: "power2.out" }, 2.35);
+        duration: 1.15, ease: "power4.inOut" }, 1.5);
+    seq.to(q("[data-intro-overlay]"), { backgroundColor: "#081B2A", duration: 0.9, ease: "none" }, 1.5);
+    seq.fromTo(q("[data-intro-word]"), { opacity: 0, y: 26, scale: .96 }, { opacity: 1, y: 0, scale: 1, duration: .55 }, 0.25);
+    seq.to(q("[data-intro-word]"), { opacity: 0, y: -34, scale: 1.06, letterSpacing: ".02em", duration: .7, ease: "power3.inOut" }, 1.75);
+    seq.to(q("[data-intro-overlay]"), { opacity: 0, duration: 0.45, ease: "power2.out" }, 2.55);
     // Hero settle beneath
     seq.from(q("[data-gold-edge]"), { scaleY: 0.05, duration: 0.42, transformOrigin: "bottom" }, 2.1);
     if (!mobile) {
       seq.from(q("[data-opening-still]"), {
         x: (i: number) => (i ? 45 : -40), y: 26, rotate: (i: number) => (i ? 3 : -3),
-        opacity: 0, duration: 0.55, stagger: 0.08,
-      }, 2.2);
+        opacity: 0, duration: 0.6, stagger: 0.1, ease: "back.out(1.5)",
+      }, 2.75);
     }
-    seq.from(q("[data-hero-title]"), { y: 90, opacity: 0.25, duration: 0.7 }, 2.25);
-    seq.from(q("[data-hero-fade]"), { y: 24, opacity: 0, duration: 0.55, stagger: 0.07 }, 2.45);
+    seq.fromTo(q("[data-hero-aperture]"), { clipPath: "inset(30% 36% 32% 36% round 24px)" }, { clipPath: "inset(0% 0% 0% 0% round 0px)", duration: 1.25, ease: "power4.inOut" }, 1.65);
+    seq.fromTo(q("[data-hero-title]"), { color: "#102A42", opacity: 0 }, { color: "#FFFDF6", opacity: 1, duration: 1.1, ease: "power2.inOut" }, 1.8);
+    seq.from(q(".opening-copy"), { backgroundColor: "rgba(8,27,42,0)", borderColor: "rgba(255,255,255,0)", backdropFilter: "blur(0px)", duration: .8 }, 2.5);
+    const hdr = document.querySelector("header");
+    if (hdr) seq.from(hdr, { y: -90, opacity: 0, duration: .7, ease: "power3.out" }, 2.65);
+    seq.from(q("[data-hero-fade]"), { y: 30, opacity: 0, scale: .96, duration: 0.6, stagger: 0.1, ease: "back.out(1.6)" }, 2.8);
     const interrupt = () => { seq.progress(1); };
     window.addEventListener("scroll", interrupt, { passive: true, once: true });
     // Hero-exit collage: frame shrinks, giant word revealed behind
@@ -107,6 +107,7 @@ export function OpeningScene() {
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img data-intro-photo="2" src="/media/msd/hero/hero-wide.webp" alt="" />
           </div>
+          <div className="intro-word" data-intro-word><span>Enter to Learn,</span><span>Depart to Serve</span></div>
           <button type="button" className="intro-skip" onClick={() => tl.current?.progress(1)}>
             Skip intro
           </button>
