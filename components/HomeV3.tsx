@@ -26,35 +26,27 @@ export function OpeningScene() {
       onComplete: () => { setSettled(true); setIntroDone(true); },
     });
     tl.current = seq;
-    // Quaker-style beats: colour field + swapping centre photo, then expand into hero
-    const beats = ["#F6F1E5", "#F7DFA7", "#B9CBD8"];
-    beats.forEach((c, i) => {
-      seq.to(q("[data-intro-overlay]"), { backgroundColor: c, duration: 0.12, ease: "none" }, i * 0.5);
-      if (i > 0) seq.to(q(`[data-intro-photo="${i}"]`), { opacity: 1, duration: 0.08, ease: "none" }, i * 0.5);
-    });
-    seq.fromTo(q("[data-intro-photo-wrap]"),
-      { width: mobile ? "62vw" : 340, height: mobile ? "42vw" : 227 },
-      { width: () => window.innerWidth - (mobile ? 32 : Math.min(160, window.innerWidth * 0.089)),
-        height: () => Math.min(window.innerHeight * 0.8, 780),
-        duration: 1.15, ease: "power4.inOut" }, 1.5);
-    seq.to(q("[data-intro-overlay]"), { backgroundColor: "#081B2A", duration: 0.9, ease: "none" }, 1.5);
-    seq.fromTo(q("[data-intro-word]"), { opacity: 0, y: 26, scale: .96 }, { opacity: 1, y: 0, scale: 1, duration: .55 }, 0.25);
-    seq.to(q("[data-intro-word]"), { opacity: 0, y: -34, scale: 1.06, letterSpacing: ".02em", duration: .7, ease: "power3.inOut" }, 1.75);
-    seq.to(q("[data-intro-overlay]"), { opacity: 0, duration: 0.5, ease: "power2.out" }, 1.7);
-    // Hero settle beneath
-    seq.from(q("[data-gold-edge]"), { scaleY: 0.05, duration: 0.42, transformOrigin: "bottom" }, 2.1);
+    // Atmosphera-style: same title throughout, photo clip-unfurls behind it, colour flips
+    seq.set(q("[data-intro-overlay]"), { opacity: 0, pointerEvents: "none" }, 0);
+    seq.fromTo(root.current, { backgroundColor: "#F6F1E5" }, { backgroundColor: "#081B2A", duration: 1.2, ease: "power2.inOut" }, 1.0);
+    seq.fromTo(q("[data-hero-title]"), { color: "#102A42", opacity: 0 }, { opacity: 1, duration: .6 }, 0.1);
+    seq.to(q("[data-hero-title]"), { color: "#FFFDF6", duration: 1.2, ease: "power2.inOut" }, 1.05);
+    seq.fromTo(q(".opening-copy .eyebrow"), { color: "#8A5A00", opacity: 0 }, { opacity: 1, duration: .5 }, 0.35);
+    seq.fromTo(q("[data-hero-aperture]"),
+      { clipPath: mobile ? "inset(46% 16% 30% 10% round 20px)" : "inset(42% 52% 34% 24% round 20px)", opacity: 0 },
+      { opacity: 1, duration: .35 }, 0.55);
+    seq.to(q("[data-hero-aperture]"), { clipPath: "inset(0% 0% 0% 0% round 0px)", duration: 1.25, ease: "power4.inOut" }, 1.0);
+    seq.from(q(".opening-copy"), { backgroundColor: "rgba(8,27,42,0)", borderColor: "rgba(255,255,255,0)", backdropFilter: "blur(0px)", duration: .9 }, 1.7);
+    const hdr = document.querySelector("header");
+    if (hdr) seq.from(hdr, { y: -90, opacity: 0, duration: .7, ease: "power3.out" }, 1.9);
+    seq.from(q("[data-hero-fade]"), { y: 30, opacity: 0, scale: .96, duration: 0.6, stagger: 0.13, ease: "back.out(1.6)" }, 2.05);
     if (!mobile) {
       seq.from(q("[data-opening-still]"), {
         x: (i: number) => (i ? 45 : -40), y: 26, rotate: (i: number) => (i ? 3 : -3),
         opacity: 0, duration: 0.6, stagger: 0.1, ease: "back.out(1.5)",
-      }, 2.75);
+      }, 2.2);
     }
-    seq.fromTo(q("[data-hero-aperture]"), { clipPath: "inset(30% 36% 32% 36% round 24px)" }, { clipPath: "inset(0% 0% 0% 0% round 0px)", duration: 1.25, ease: "power4.inOut" }, 1.65);
-    seq.fromTo(q("[data-hero-title]"), { color: "#102A42", opacity: 0 }, { color: "#FFFDF6", opacity: 1, duration: 1.1, ease: "power2.inOut" }, 1.8);
-    seq.from(q(".opening-copy"), { backgroundColor: "rgba(8,27,42,0)", borderColor: "rgba(255,255,255,0)", backdropFilter: "blur(0px)", duration: .8 }, 2.7);
-    const hdr = document.querySelector("header");
-    if (hdr) seq.from(hdr, { y: -90, opacity: 0, duration: .7, ease: "power3.out" }, 2.85);
-    seq.from(q("[data-hero-fade]"), { y: 30, opacity: 0, scale: .96, duration: 0.6, stagger: 0.13, ease: "back.out(1.6)" }, 3.0);
+    seq.from(q(".hero-sticker"), { scale: 0, rotate: 14, opacity: 0, duration: .55, ease: "back.out(2)" }, 2.35);
     const interrupt = () => { seq.progress(1); };
     window.addEventListener("scroll", interrupt, { passive: true, once: true });
     // Hero-exit collage: frame shrinks, giant word revealed behind
