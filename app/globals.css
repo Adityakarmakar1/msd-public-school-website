@@ -1326,3 +1326,5 @@ header.site-header{opacity:1}
 .slab-shine{background:linear-gradient(105deg,transparent 30%,rgba(255,255,255,.38) 50%,transparent 70%);
   transform:translate3d(calc((var(--shine,50%) - 50%) * 1.6),0,0);will-change:transform}
 .slab-scene{perspective:1400px}
+.slab-wrap{height:780vh}
+@media(max-width:767px){.slab-wrap{height:680vh}}
