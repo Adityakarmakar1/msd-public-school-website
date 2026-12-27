@@ -39,6 +39,7 @@ export function OpeningScene() {
     seq.fromTo(q("[data-hero-aperture]"),
       { clipPath: mobile ? "inset(6% 28% 64% 4% round 20px)" : "inset(6% 58% 60% 6% round 20px)", opacity: 0 },
       { opacity: 1, duration: .5 }, 2.0);
+    seq.fromTo(q("[data-hero-inner]"), { scale: 1.7, yPercent: -18 }, { scale: 1, yPercent: 0, duration: 1.25, ease: "power4.inOut" }, 2.0);
     seq.to(q("[data-hero-aperture]"), { clipPath: "inset(0% 0% 0% 0% round 0px)", duration: 1.25, ease: "power4.inOut" }, 2.0);
     seq.to(q(".opening-copy"), { backgroundColor: "rgba(10,32,52,.30)", borderColor: "rgba(255,255,255,.35)", backdropFilter: "blur(6px)", duration: .8 }, 3.35);
     const hdr = document.querySelector("header");
