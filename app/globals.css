@@ -1307,3 +1307,15 @@ header.site-header{opacity:1}
 .slab-side{backdrop-filter:url(#liquid-glass) blur(6px) saturate(1.7);-webkit-backdrop-filter:blur(16px) saturate(1.7);
   background:linear-gradient(150deg,rgba(150,120,255,.28),rgba(23,49,77,.42) 45%,rgba(243,196,92,.24))}
 .slab-shine{background:linear-gradient(105deg,transparent calc(var(--shine,50%) - 28%),rgba(255,255,255,.5) var(--shine,50%),transparent calc(var(--shine,50%) + 28%))}
+
+/* Slim chip slab, heading left slab right */
+#programme .wrap>.eyebrow,#programme .wrap>h2{text-align:left;max-width:480px;margin-left:0}
+.slab-stage{align-items:flex-end;padding-right:3vw;padding-top:60px}
+.slab-scene{width:min(720px,62vw)}
+.slab-front{transform:translateZ(7px)}
+.slab-back{transform:rotateY(180deg) translateZ(7px)}
+.slab-edge{width:14px}
+.slab-edge-r{left:calc(100% - 7px)}
+.slab-edge-l{left:-7px}
+@media(max-width:767px){#programme .wrap>.eyebrow,#programme .wrap>h2{text-align:center;max-width:none}
+.slab-stage{align-items:center;padding-right:0;padding-top:180px}.slab-scene{width:90vw}}
